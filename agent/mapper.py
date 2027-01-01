@@ -8,6 +8,7 @@ LLM 호출은 build_messages()/parse_response() 로 분리 → 키 없이 프롬
 from __future__ import annotations
 import json
 import re
+from collector.engine import spread
 
 # LLM 이 채울 표준 컬럼 (우리 스키마가 기대하는 목적지)
 TARGET_FIELDS = [
@@ -156,22 +157,80 @@ def build_selector_messages(candidates: list) -> list:
 
 # ===== verify 2층 (LLM 의미 판정) =====
 SYSTEM_VERIFY = (
-    "너는 수집된 채용공고 레코드의 필드 매핑이 '의미상' 맞는지 점검하는 검수자다. "
-    "명백히 틀린 것만 지적한다(애매하면 통과). 반드시 지정된 JSON 으로만 답한다."
+    "너는 채용 사이트에서 수집한 값이 알맞은 필드에 들어갔는지 점검한다. "
+    "값 하나하나가 그 필드의 뜻에 맞는 종류인지만 보고, 확실히 다른 종류일 때만 틀렸다고 한다. "
+    "반드시 지정된 JSON 으로만 답한다."
 )
 
-def build_verify_messages(sample: dict) -> list:
-    import json as _json
-    checklist = (
-        "- title: 실제 '공고 제목'인가 (회사명/직무분류/지역이 아니라)\n"
-        "- location: '근무지/지역'인가 (제목이나 다른 값이 잘못 들어오지 않았나)\n"
-        "- deadline: 마감 '일시'인가\n"
-        "- job_id: 고유 식별자처럼 보이나\n"
-        "- description: 비어있지 않다면 본문처럼 보이나"
-    )
+MAX_TITLES = 200      # 제목 목록 상한. 넘으면 고르게 뽑는다
+SAMPLES = 3           # 자세히 보이는 레코드 수 (앞·가운데·끝)
+
+# 의미를 물을 필드와 그 뜻. 여기 없는 필드는 보이지 않는다
+FIELD_MEANING = {
+    "job_id": "공고를 구분하는 번호나 문자열. 형식은 사이트마다 다르다",
+    "title": "사람을 뽑는 공고의 제목. 직무 이름만 있어도 되고 조직 이름이나 직급이 붙어도 된다. "
+             "조직·지역 이름뿐이거나, 사람을 뽑지 않는 글(인재풀 등록, 공지, 안내 등)의 제목이면 틀리다",
+    "location": "일하는 곳. 지역이나 주소, 사업장 이름, 원격 근무 표시",
+    "deadline": "지원을 마감하는 때. 날짜, 시각, 또는 정해진 날짜가 없다는 표시",
+    "description": "공고 상세 페이지에서 긁은 글. 메뉴, 회사 소개, 공고 번호나 날짜, 안내 문구가 섞여 있을 수 있다. "
+                   "공고 내용이 전혀 없이 메뉴나 로그인·오류 안내뿐이면 틀리다",
+}
+
+
+def _short(value, limit=300):
+    s = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return value if len(s) <= limit else s[:limit] + "…"
+
+
+def shown_values(records):
+    """의미 점검에 보이는 {필드: 겹치지 않는 값들}. 앞·가운데·끝 3건의 값이고, title 은 전체에서 뽑는다. 빈 값은 규칙이 보므로 뺀다."""
+    out = {}
+    for f in FIELD_MEANING:
+        rows, limit = (spread(records, MAX_TITLES), 80) if f == "title" else (spread(records, SAMPLES), 300)
+        texts = [json.dumps(_short(r[f], limit), ensure_ascii=False) for r in rows if r.get(f) not in (None, "", [], {})]
+        if texts:
+            out[f] = [json.loads(t) for t in dict.fromkeys(texts)]
+    return out
+
+
+def build_verify_messages(records: list) -> list:
+    """필드별로 뜻과 값만 보인다. 레코드로 묶지 않아 값끼리 짝을 맞춰 볼 수 없다. 뜻에 맞는지는 값 하나로 판단할 일이기 때문이다."""
+    blocks = [f"## {f}\n뜻: {FIELD_MEANING[f]}\n값:\n" + "\n".join("- " + json.dumps(v, ensure_ascii=False) for v in values)
+              for f, values in shown_values(records).items()]
     user = (
-        f"[수집된 레코드 1건]\n```json\n{_json.dumps(sample, ensure_ascii=False, indent=2)[:1500]}\n```\n\n"
-        f"[점검 항목] 명백히 틀린 필드만 골라라\n{checklist}\n\n"
-        f'[출력 형식] JSON 만: {{"ok": true/false, "wrong": ["필드명: 왜 틀렸는지"], "reason": "요약"}}'
+        "[보는 방법]\n"
+        "- 값을 하나씩 모두 보고, 그 값만으로 필드의 뜻에 맞는 종류인지 판단한다.\n"
+        "- 값들은 여러 공고에서 뽑아 섞은 것이다. 다른 값과 맞는지, 비슷한지, 빠진 것이 있는지는 보지 않는다.\n"
+        "- '…' 로 끝나는 값은 길어서 줄인 것이다.\n"
+        "- 맞는 값은 wrong 에 적지 않는다. 애매하면 맞는 것으로 본다.\n\n"
+        "[필드별 값]\n" + "\n\n".join(blocks) + "\n\n"
+        '[출력 형식] JSON 만. 틀린 값이 없으면 wrong 은 빈 목록이고 ok 는 true:\n'
+        '{"wrong": [{"field": "필드 이름", "value": "틀린 값을 위에 적힌 그대로", "reason": "이 값이 실제로 무엇인지"}], "ok": true 또는 false}'
     )
     return [{"role": "user", "content": user}]
+
+
+def _plain(value):
+    s = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+    return " ".join(s.split()).rstrip("…").strip()
+
+
+def read_verdict(text, records):
+    """의미 점검의 답을 읽는다. 형식이 틀리거나 ok 와 wrong 이 어긋나면 None.
+    ok=false 면 보여 준 값에 있는 지적만 wrong 에 남기고, 하나도 없으면 ok 로 본다."""
+    out = parse_response(text)
+    if not isinstance(out, dict) or not isinstance(out.get("ok"), bool):
+        return None
+    if out["ok"]:
+        return {"ok": True, "wrong": []}
+    wrong = out.get("wrong")
+    if not isinstance(wrong, list) or not wrong or not all(isinstance(w, dict) and {"field", "value", "reason"} <= w.keys() for w in wrong):
+        return None
+    shown = {f: {_plain(v) for v in values} for f, values in shown_values(records).items()}
+
+    def grounded(w):
+        v, have = _plain(w["value"]), shown.get(w["field"]) if isinstance(w["field"], str) else None
+        # 본문은 길어서 일부만 옮겨 적을 수 있다. 나머지 필드는 값 전체가 같아야 한다
+        return bool(v and have) and (any(v in x for x in have) if w["field"] == "description" else v in have)
+    keep = [w for w in wrong if grounded(w)]
+    return {"ok": not keep, "wrong": keep, "ungrounded": [w for w in wrong if not grounded(w)]}

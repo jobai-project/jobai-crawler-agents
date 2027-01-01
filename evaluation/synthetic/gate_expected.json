@@ -1,0 +1,125 @@
+{
+ "수정 전": {
+  "bad_passed": [
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad",
+   "nested_total-A-bad",
+   "nested_total-B-bad",
+   "nested_total-C-bad",
+   "nested_total-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad",
+   "semantic_failure-A-bad",
+   "semantic_failure-B-bad",
+   "semantic_failure-C-bad",
+   "semantic_failure-D-bad"
+  ],
+  "ok_blocked": [
+   "nested_total-C-ok"
+  ]
+ },
+ "4": {
+  "bad_passed": [
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad",
+   "nested_total-A-bad",
+   "nested_total-B-bad",
+   "nested_total-C-bad",
+   "nested_total-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad"
+  ],
+  "ok_blocked": [
+   "nested_total-C-ok"
+  ]
+ },
+ "4~5": {
+  "bad_passed": [
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad"
+  ],
+  "ok_blocked": []
+ },
+ "4~6": {
+  "bad_passed": [
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad"
+  ],
+  "ok_blocked": []
+ },
+ "4~7": {
+  "bad_passed": [
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad"
+  ],
+  "ok_blocked": []
+ },
+ "4~8": {
+  "bad_passed": [
+   "closed_included-B-bad",
+   "field_swap-D-bad"
+  ],
+  "ok_blocked": []
+ }
+}

@@ -1,0 +1,1505 @@
+{
+ "ref": "baseline-2026-12-31",
+ "spent_usd": 0.105513,
+ "calls": 96,
+ "tokens": [
+  44988,
+  12105
+ ],
+ "rows": [
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+    ],
+    "reason": "description 필드에 '3f05cf123c'라는 job_id가 불필요하게 반복되어 있어 데이터 수집 오류로 보임. 나머지 필드(title, location, deadline, job_id, apply_url)는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+    ],
+    "reason": "description 필드에 '3f05cf123c'라는 job_id가 불필요하게 반복되어 있어 데이터 수집 오류로 보임. 나머지 필드(title, location, deadline, job_id, apply_url)는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+    ],
+    "reason": "description 필드에 '3f05cf123c'라는 job_id가 불필요하게 반복되어 있어 데이터 수집 오류로 보임. 나머지 필드(title, location, deadline, job_id, apply_url)는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 업무 설명이 매우 제한적임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+     "description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+    ],
+    "reason": "description 필드가 실제 채용공고 본문처럼 보이지 않고 ID와 메타정보를 반복하는 형식으로 구성됨"
+   },
+   "issues": [
+    "의미점검: closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+    "의미점검: description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+     "description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+    ],
+    "reason": "description 필드가 실제 채용공고 본문처럼 보이지 않고 ID와 메타정보를 반복하는 형식으로 구성됨"
+   },
+   "issues": [
+    "의미점검: closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+    "의미점검: description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+     "description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+    ],
+    "reason": "description 필드가 실제 채용공고 본문처럼 보이지 않고 ID와 메타정보를 반복하는 형식으로 구성됨"
+   },
+   "issues": [
+    "의미점검: closed: deadline이 2030-01-15(미래)인데 closed가 false로 설정되어 있음. 마감되지 않은 공고라면 일관성 있음. 하지만 이 필드는 점검 항목에 없으므로 제외",
+    "의미점검: description: 본문이 아니라 job_id를 반복하는 메타데이터 형식으로 시작. '212729b2c2 담당 업무와 자격 요건'은 실제 공고 본문이 아님"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감 시점, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감 시점, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감 시점, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+    ],
+    "reason": "description 필드가 의미 있는 공고 본문 내용을 담고 있지 않음"
+   },
+   "issues": [
+    "의미점검: description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+    ],
+    "reason": "description 필드가 의미 있는 공고 본문 내용을 담고 있지 않음"
+   },
+   "issues": [
+    "의미점검: description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+    ],
+    "reason": "description 필드가 의미 있는 공고 본문 내용을 담고 있지 않음"
+   },
+   "issues": [
+    "의미점검: description: 실제 채용공고 본문이 아니라 placeholder/템플릿 텍스트로 보임. 구체적인 업무 내용이나 자격요건이 없고 '로그인이 필요합니다'라는 안내만 있음"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+    ],
+    "reason": "description 필드에 의미 있는 채용공고 본문이 없음. 동일 문장 반복과 미완성 텍스트만 포함됨"
+   },
+   "issues": [
+    "의미점검: description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+    ],
+    "reason": "description 필드에 의미 있는 채용공고 본문이 없음. 동일 문장 반복과 미완성 텍스트만 포함됨"
+   },
+   "issues": [
+    "의미점검: description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+    ],
+    "reason": "description 필드에 의미 있는 채용공고 본문이 없음. 동일 문장 반복과 미완성 텍스트만 포함됨"
+   },
+   "issues": [
+    "의미점검: description: 반복되는 문장과 '8800 담당 업무와 자격 요건'이라는 불완전한 텍스트로 보아 실제 채용공고 본문이 아니라 수집 오류로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+    ],
+    "reason": "title 필드에 직무명 대신 부서명이 입력됨"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+    ],
+    "reason": "title 필드에 직무명 대신 부서명이 입력됨"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+    ],
+    "reason": "title 필드에 직무명 대신 부서명이 입력됨"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실'은 부서명이지 공고 제목이 아님. 실제 직무명(예: 백엔드 엔지니어)이 와야 함"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+    ],
+    "reason": "title과 description의 직무 내용이 모순됨. 팀장 vs 백엔드 엔지니어"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+    ],
+    "reason": "title과 description의 직무 내용이 모순됨. 팀장 vs 백엔드 엔지니어"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+    ],
+    "reason": "title과 description의 직무 내용이 모순됨. 팀장 vs 백엔드 엔지니어"
+   },
+   "issues": [
+    "의미점검: title: '플랫폼실 팀장'은 직무명이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 title과 실제 업무가 불일치"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+     "description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+    ],
+    "reason": "'real' 필드는 채용공고 레코드에 부적절하고, description에 job_id나 apply_url의 일부로 보이는 숫자가 포함되어 있음"
+   },
+   "issues": [
+    "의미점검: real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+    "의미점검: description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+     "description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+    ],
+    "reason": "'real' 필드는 채용공고 레코드에 부적절하고, description에 job_id나 apply_url의 일부로 보이는 숫자가 포함되어 있음"
+   },
+   "issues": [
+    "의미점검: real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+    "의미점검: description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+     "description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+    ],
+    "reason": "'real' 필드는 채용공고 레코드에 부적절하고, description에 job_id나 apply_url의 일부로 보이는 숫자가 포함되어 있음"
+   },
+   "issues": [
+    "의미점검: real: 채용공고의 필드가 아님. 'real'이 무엇을 의미하는지 불명확하며, 일반적인 채용공고 스키마에 없는 필드",
+    "의미점검: description: '8800 담당 업무와 자격 요건'으로 시작하는데, 숫자 '8800'이 설명에 포함되어 있어 데이터 오염으로 보임"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+    ],
+    "reason": "description 필드에 '63ca1695c7 담당 업무와...'로 시작하여 job_id가 중복 포함되어 있음. 채용공고 본문으로서 부적절함"
+   },
+   "issues": [
+    "의미점검: description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+    ],
+    "reason": "description 필드에 '63ca1695c7 담당 업무와...'로 시작하여 job_id가 중복 포함되어 있음. 채용공고 본문으로서 부적절함"
+   },
+   "issues": [
+    "의미점검: description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+    ],
+    "reason": "description 필드에 '63ca1695c7 담당 업무와...'로 시작하여 job_id가 중복 포함되어 있음. 채용공고 본문으로서 부적절함"
+   },
+   "issues": [
+    "의미점검: description: 채용공고 본문이 아니라 job_id 값이 포함되어 있고, 실제 업무 설명이 불충분함"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+    ],
+    "reason": "apply_url 필드의 도메인이 테스트용으로 보여 실제 지원 링크로 부적절함. 나머지 필드는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+    ],
+    "reason": "apply_url 필드의 도메인이 테스트용으로 보여 실제 지원 링크로 부적절함. 나머지 필드는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+    ],
+    "reason": "apply_url 필드의 도메인이 테스트용으로 보여 실제 지원 링크로 부적절함. 나머지 필드는 의미상 올바름"
+   },
+   "issues": [
+    "의미점검: apply_url: 유효하지 않은 도메인 주소로 보임 (not-a-job-a-bad.test는 실제 채용사이트가 아님)"
+   ],
+   "blocked": true,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+    ],
+    "reason": "title이 실제 채용공고 제목이 아니라 설명회 안내 문서로 보임. 나머지 필드는 의미상 적절함."
+   },
+   "issues": [
+    "의미점검: title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+    ],
+    "reason": "title이 실제 채용공고 제목이 아니라 설명회 안내 문서로 보임. 나머지 필드는 의미상 적절함."
+   },
+   "issues": [
+    "의미점검: title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+    ],
+    "reason": "title이 실제 채용공고 제목이 아니라 설명회 안내 문서로 보임. 나머지 필드는 의미상 적절함."
+   },
+   "issues": [
+    "의미점검: title: '2027 상반기 채용 설명회 안내'는 채용공고 제목이 아니라 설명회 안내문이며, 실제 직무(백엔드 엔지니어)가 제목에 반영되지 않음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+     "description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+    ],
+    "reason": "직무명(title)과 실제 업무(description)가 상충하며, description이 실제 채용공고 본문처럼 보이지 않음"
+   },
+   "issues": [
+    "의미점검: title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+    "의미점검: description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+     "description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+    ],
+    "reason": "직무명(title)과 실제 업무(description)가 상충하며, description이 실제 채용공고 본문처럼 보이지 않음"
+   },
+   "issues": [
+    "의미점검: title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+    "의미점검: description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+     "description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+    ],
+    "reason": "직무명(title)과 실제 업무(description)가 상충하며, description이 실제 채용공고 본문처럼 보이지 않음"
+   },
+   "issues": [
+    "의미점검: title: '배너 광고 운영 매니저'는 제목이지만, description에서 '백엔드 엔지니어 업무'라고 명시되어 있어 직무가 불일치함",
+    "의미점검: description: 채용공고 본문이 아니라 job_id를 반복하는 형식의 템플릿 텍스트로 보임"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다."
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  }
+ ]
+}

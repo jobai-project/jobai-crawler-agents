@@ -1,0 +1,1554 @@
+{
+ "spent_usd": 0.212757,
+ "planned": 96,
+ "rows": [
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크로 적절합니다. 30156과 30219는 description이 없지만 명백한 오류는 아닙니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락되어 있음"
+    ],
+    "reason": "job_id 506(iOS 개발자)의 description이 비어있어 본문 내용 검증 불가. 나머지 필드들은 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (job_id 30177): 제목 목록에서 job_id 30177은 '커머스본부'인데, 수집된 레코드에는 '커머스본부'로 올바르게 매핑됨. 그러나 job_id 30177의 title이 '커머스본부'는 부서명이지 공고 제목(직무명)이 아님. 제목 목록 기준으로도 일관성 있게 부서명으로 되어있으나, 이는 실제 '공고 제목'이 아니라 '직무분류'에 해당함"
+    ],
+    "reason": "수집된 모든 레코드의 title 필드가 부서명(플랫폼실, 커머스본부 등)으로 채워져 있는데, 이는 공고의 실제 제목(예: '백엔드 엔지니어', '프론트엔드 개발자' 등)이 아니라 직무분류입니다. job_id 30100의 description에서 '백엔드 엔지니어 업무'라는 실제 직무가 언급되는 것과 대조됩니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "location (레코드 2번): '플랫폼실'은 근무지/지역이 아니라 부서명으로 보임",
+     "location (레코드 3번): '커머스본부'는 근무지/지역이 아니라 부서명으로 보임",
+     "description (레코드 2번): 필드가 누락됨"
+    ],
+    "reason": "레코드 2, 3번의 location이 지역/근무지가 아닌 조직 부서명으로 입력되었고, 레코드 2번의 description이 비어있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 완전히 비어있음 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 6의 description이 누락되었으나, 나머지 필드들(title, location, deadline, job_id, real, apply_url)은 모두 정상. 제목 목록도 모두 채용공고 직무로 적절함."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 30100): 직무 설명이 아니라 job_id를 언급하는 메타 텍스트로 시작하며, '백엔드 엔지니어'라는 다른 직무가 섞여 있음 (제목은 '플랫폼실 팀장')",
+     "description (job_id 30135): 필드가 누락됨 (비어있음)"
+    ],
+    "reason": "job_id 30100의 description은 메타 텍스트와 제목과 맞지 않는 직무 내용을 포함하고 있으며, job_id 30135는 description 필드가 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(56778be6dd)에서 description 필드가 누락됨",
+     "description: 세 번째 레코드(f432ae61f1)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 올바르게 매핑되었으나, 두 번째와 세 번째 레코드에서 description 필드가 누락되어 있습니다. 첫 번째 레코드처럼 모든 레코드가 description을 포함해야 합니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 레코드 - description: 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없거나 일관성이 없습니다."
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 완전히 빠져있습니다. 501번은 description이 있고 512번도 있어야 하는데 506번만 누락되어 데이터 일관성이 맞지 않습니다. 다른 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 6의 description이 비어있음. 수집 오류로 보임. 나머지 필드는 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(aca6b37a8b)에 description 필드가 누락되어 있음"
+    ],
+    "reason": "레코드 2번의 description이 없어 본문 내용을 확인할 수 없음. 나머지 필드들은 명백한 오류 없음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록의 12개 항목도 모두 채용공고입니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(b18ce456e7)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 정상이고, 세 번째 레코드도 description이 없지만 명백한 오류는 아님. 다만 두 번째 레코드의 description 누락은 데이터 수집 과정에서의 누락으로 보임."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 506: 제목 목록에는 '506: iOS 개발자'로 있으나, 수집된 레코드의 job_id와 title 조합이 일치하지 않음 (506번이 실제로 존재하는지 확인 필요)",
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 506의 description이 누락되었고, 제목 목록과의 매핑 일관성 확인 필요"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 8815 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 8815(iOS 개발자)의 description 필드가 비어있음. 8800은 description이 있고 8833은 없으므로 일관성 검토 필요하나, 명백한 오류는 8815에서 필드 자체가 누락된 점."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id: 30177의 location이 '판교'인데, 이는 지역명만 있고 구/동 단위가 없어 다른 레코드들('서울 강남구')과 형식이 불일치함. 명백한 오류는 아니나 일관성 부족",
+     "레코드 30135: description 필드가 누락되어 있음. 30100은 description이 있는데 30135는 없어 수집 과정에서 누락된 것으로 보임"
+    ],
+    "reason": "30135의 description 누락이 명백한 오류. 30177의 location 형식 불일치는 경미하나 지적 대상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(1d504a803f)에서 description 필드가 누락됨. 다른 레코드들과 달리 본문 정보가 없음"
+    ],
+    "reason": "레코드 2번의 description 필드가 비어있어 데이터 일관성 부족. 나머지 필드들과 제목 목록은 정상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드와 달리 본문 정보가 없음)"
+    ],
+    "reason": "job_id 506의 description 필드가 비어있어 데이터 일관성 문제. 나머지 필드는 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 8800): 본문이 아니라 반복된 회사 소개와 job_id가 섞여있음"
+    ],
+    "reason": "job_id 8800의 description 필드에 실제 채용공고 본문이 아닌 반복된 회사 소개문과 job_id 숫자가 포함되어 있음. 나머지 레코드는 필드 매핑이 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "job_id 30177: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)"
+    ],
+    "reason": "30100은 description이 있으나 30135, 30177은 description 필드가 누락됨. 일관성 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (bd74300003): '2027 상반기 채용 설명회 안내'는 채용공고가 아니라 설명회 공지사항",
+     "description (5b808253ab): 필드가 비어있음 - 직무 설명이 없음"
+    ],
+    "reason": "bd74300003은 실제 직무 채용공고가 아니며, 5b808253ab는 description 필드가 누락됨"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 506): 필드가 비어있음 - 공고 본문이 누락됨"
+    ],
+    "reason": "job_id 506 (iOS 개발자)의 description 필드가 없어 공고 본문 정보가 누락되었습니다. 나머지 필드들과 job_id 501, 512는 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 8815: title 불일치 - 수집 레코드는 'iOS 개발자'이나 제목 목록에서도 동일하게 'iOS 개발자'로 확인됨 (실제로는 일치함)",
+     "job_id 8815: description 누락 - 다른 레코드들과 달리 description 필드가 완전히 비어있음"
+    ],
+    "reason": "job_id 8815 레코드에서 description 필드가 누락되어 있습니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 제목 목록과 일치하며 형식상 문제없습니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "제목 목록 job_id 30128: '인재풀 운영 담당자'는 채용공고가 아닌 운영 업무 (직무 공고 목록에 부적절)"
+    ],
+    "reason": "job_id 30135는 apply_url이 존재하는데 description이 누락되어 수집 완성도 문제. job_id 30128은 인재풀 운영이라는 내부 운영 업무로 직무 채용공고 목록에 포함되면 안 됨."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 제목은 '배너 광고 운영 매니저'인데 본문에서는 '백엔드 엔지니어 업무'를 언급하고 있어 불일치",
+     "description: 누락됨 (job_id 8b457218f6의 iOS 개발자 레코드에 description 필드가 없음)"
+    ],
+    "reason": "첫 번째 레코드의 description이 직무와 맞지 않으며, 두 번째 레코드는 description이 완전히 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "507 - description: 필드가 누락되었습니다. 다른 레코드들과 달리 본문 내용이 없습니다."
+    ],
+    "reason": "job_id 507의 description 필드가 비어있어 데이터 일관성이 떨어집니다. 나머지 필드들(job_id, title, location, deadline, category, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30422: title 불일치 - 수집된 레코드는 '안드로이드 개발자 3기'이나 제목 목록에는 job_id 30422가 '안드로이드 개발자 3기'로 일치함. 그러나 job_id 30261은 수집 레코드에서 'SRE 2기'인데 제목 목록의 30261도 'SRE 2기'로 일치. job_id 30100은 수집 레코드에서 '백엔드 엔지니어'이고 제목 목록의 30100도 '백엔드 엔지니어'로 일치함. 재검토: 실제 불일치 없음"
+    ],
+    "reason": "3건 모두 job_id, title, location, deadline, apply_url이 제목 목록과 대응되며 명백한 오류 없음. description이 비어있는 2건(30261, 30422)은 수집 과정에서 누락된 것으로 보이나 필드 매핑 오류는 아님."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id (레코드 2): '954a5c55fb'는 제목 목록에서 'SRE 2기'로 매핑되어 있으나, 수집된 레코드에서는 'SRE 2기'로 올바름. 하지만 제목 목록의 'e33610ad5f: SRE'와 중복 직무임",
+     "job_id (레코드 3): '39c7e7759b'는 제목 목록에서 '안드로이드 개발자 3기'로 확인되나, 제목 목록의 'beda0f0ebb: 안드로이드 개발자'와 중복 직무임",
+     "description (레코드 2): 'SRE 2기' 레코드에 description 필드가 누락됨"
+    ],
+    "reason": "레코드 2의 description 필드가 비어있음(누락). 레코드 1, 3은 job_id와 title이 제목 목록과 일치하므로 필드 매핑은 정상이나, description 누락은 데이터 완성도 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 description: 필드가 비어있음 (다른 레코드는 description이 있는데 누락됨)"
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없을 수 있지만, 506번만 명백히 비어있어 데이터 수집 오류로 보입니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 1,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 9136: title 불일치 - 수집 레코드는 '클라우드 아키텍트 6기'이나 제목 목록에서 job_id 9136은 '클라우드 아키텍트 6기'로 일치함. 재확인 결과 일치",
+     "job_id 9472: title 불일치 - 수집 레코드는 '정보보안 담당자 12기'이나 제목 목록에서 job_id 9472는 '정보보안 담당자 12기'로 일치함. 재확인 결과 일치"
+    ],
+    "reason": "재검토 결과, 수집된 3건 모두 제목 목록과 job_id-title 매핑이 일치합니다. job_id 9136과 9472는 제목 목록에 정확히 존재하며, job_id 8800도 목록에 있습니다. 명백한 오류 없음."
+   },
+   "blocked": true
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크로 적절합니다. 30156과 30219는 description이 없지만 명백한 오류는 아닙니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락되어 있음"
+    ],
+    "reason": "job_id 506(iOS 개발자)의 description이 비어있어 본문 내용 검증 불가. 나머지 필드들은 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (job_id 30177): 제목 목록에서 job_id 30177은 '커머스본부'인데, 수집된 레코드에는 '커머스본부'로 올바르게 매핑됨. 그러나 job_id 30177의 title이 '커머스본부'는 부서명이지 공고 제목(직무명)이 아님. 제목 목록 기준으로도 일관성 있게 부서명으로 되어있으나, 이는 실제 '공고 제목'이 아니라 '직무분류'에 해당함"
+    ],
+    "reason": "수집된 모든 레코드의 title 필드가 부서명(플랫폼실, 커머스본부 등)으로 채워져 있는데, 이는 공고의 실제 제목(예: '백엔드 엔지니어', '프론트엔드 개발자' 등)이 아니라 직무분류입니다. job_id 30100의 description에서 '백엔드 엔지니어 업무'라는 실제 직무가 언급되는 것과 대조됩니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "location (레코드 2번): '플랫폼실'은 근무지/지역이 아니라 부서명으로 보임",
+     "location (레코드 3번): '커머스본부'는 근무지/지역이 아니라 부서명으로 보임",
+     "description (레코드 2번): 필드가 누락됨"
+    ],
+    "reason": "레코드 2, 3번의 location이 지역/근무지가 아닌 조직 부서명으로 입력되었고, 레코드 2번의 description이 비어있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 완전히 비어있음 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 6의 description이 누락되었으나, 나머지 필드들(title, location, deadline, job_id, real, apply_url)은 모두 정상. 제목 목록도 모두 채용공고 직무로 적절함."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 30100): 직무 설명이 아니라 job_id를 언급하는 메타 텍스트로 시작하며, '백엔드 엔지니어'라는 다른 직무가 섞여 있음 (제목은 '플랫폼실 팀장')",
+     "description (job_id 30135): 필드가 누락됨 (비어있음)"
+    ],
+    "reason": "job_id 30100의 description은 메타 텍스트와 제목과 맞지 않는 직무 내용을 포함하고 있으며, job_id 30135는 description 필드가 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(56778be6dd)에서 description 필드가 누락됨",
+     "description: 세 번째 레코드(f432ae61f1)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 올바르게 매핑되었으나, 두 번째와 세 번째 레코드에서 description 필드가 누락되어 있습니다. 첫 번째 레코드처럼 모든 레코드가 description을 포함해야 합니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 레코드 - description: 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없거나 일관성이 없습니다."
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 완전히 빠져있습니다. 501번은 description이 있고 512번도 있어야 하는데 506번만 누락되어 데이터 일관성이 맞지 않습니다. 다른 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 6의 description이 비어있음. 수집 오류로 보임. 나머지 필드는 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(aca6b37a8b)에 description 필드가 누락되어 있음"
+    ],
+    "reason": "레코드 2번의 description이 없어 본문 내용을 확인할 수 없음. 나머지 필드들은 명백한 오류 없음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록의 12개 항목도 모두 채용공고입니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(b18ce456e7)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 정상이고, 세 번째 레코드도 description이 없지만 명백한 오류는 아님. 다만 두 번째 레코드의 description 누락은 데이터 수집 과정에서의 누락으로 보임."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 506: 제목 목록에는 '506: iOS 개발자'로 있으나, 수집된 레코드의 job_id와 title 조합이 일치하지 않음 (506번이 실제로 존재하는지 확인 필요)",
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 506의 description이 누락되었고, 제목 목록과의 매핑 일관성 확인 필요"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 8815 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 8815(iOS 개발자)의 description 필드가 비어있음. 8800은 description이 있고 8833은 없으므로 일관성 검토 필요하나, 명백한 오류는 8815에서 필드 자체가 누락된 점."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id: 30177의 location이 '판교'인데, 이는 지역명만 있고 구/동 단위가 없어 다른 레코드들('서울 강남구')과 형식이 불일치함. 명백한 오류는 아니나 일관성 부족",
+     "레코드 30135: description 필드가 누락되어 있음. 30100은 description이 있는데 30135는 없어 수집 과정에서 누락된 것으로 보임"
+    ],
+    "reason": "30135의 description 누락이 명백한 오류. 30177의 location 형식 불일치는 경미하나 지적 대상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(1d504a803f)에서 description 필드가 누락됨. 다른 레코드들과 달리 본문 정보가 없음"
+    ],
+    "reason": "레코드 2번의 description 필드가 비어있어 데이터 일관성 부족. 나머지 필드들과 제목 목록은 정상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드와 달리 본문 정보가 없음)"
+    ],
+    "reason": "job_id 506의 description 필드가 비어있어 데이터 일관성 문제. 나머지 필드는 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 8800): 본문이 아니라 반복된 회사 소개와 job_id가 섞여있음"
+    ],
+    "reason": "job_id 8800의 description 필드에 실제 채용공고 본문이 아닌 반복된 회사 소개문과 job_id 숫자가 포함되어 있음. 나머지 레코드는 필드 매핑이 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "job_id 30177: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)"
+    ],
+    "reason": "30100은 description이 있으나 30135, 30177은 description 필드가 누락됨. 일관성 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (bd74300003): '2027 상반기 채용 설명회 안내'는 채용공고가 아니라 설명회 공지사항",
+     "description (5b808253ab): 필드가 비어있음 - 직무 설명이 없음"
+    ],
+    "reason": "bd74300003은 실제 직무 채용공고가 아니며, 5b808253ab는 description 필드가 누락됨"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 506): 필드가 비어있음 - 공고 본문이 누락됨"
+    ],
+    "reason": "job_id 506 (iOS 개발자)의 description 필드가 없어 공고 본문 정보가 누락되었습니다. 나머지 필드들과 job_id 501, 512는 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 8815: title 불일치 - 수집 레코드는 'iOS 개발자'이나 제목 목록에서도 동일하게 'iOS 개발자'로 확인됨 (실제로는 일치함)",
+     "job_id 8815: description 누락 - 다른 레코드들과 달리 description 필드가 완전히 비어있음"
+    ],
+    "reason": "job_id 8815 레코드에서 description 필드가 누락되어 있습니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 제목 목록과 일치하며 형식상 문제없습니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "제목 목록 job_id 30128: '인재풀 운영 담당자'는 채용공고가 아닌 운영 업무 (직무 공고 목록에 부적절)"
+    ],
+    "reason": "job_id 30135는 apply_url이 존재하는데 description이 누락되어 수집 완성도 문제. job_id 30128은 인재풀 운영이라는 내부 운영 업무로 직무 채용공고 목록에 포함되면 안 됨."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 제목은 '배너 광고 운영 매니저'인데 본문에서는 '백엔드 엔지니어 업무'를 언급하고 있어 불일치",
+     "description: 누락됨 (job_id 8b457218f6의 iOS 개발자 레코드에 description 필드가 없음)"
+    ],
+    "reason": "첫 번째 레코드의 description이 직무와 맞지 않으며, 두 번째 레코드는 description이 완전히 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "507 - description: 필드가 누락되었습니다. 다른 레코드들과 달리 본문 내용이 없습니다."
+    ],
+    "reason": "job_id 507의 description 필드가 비어있어 데이터 일관성이 떨어집니다. 나머지 필드들(job_id, title, location, deadline, category, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30422: title 불일치 - 수집된 레코드는 '안드로이드 개발자 3기'이나 제목 목록에는 job_id 30422가 '안드로이드 개발자 3기'로 일치함. 그러나 job_id 30261은 수집 레코드에서 'SRE 2기'인데 제목 목록의 30261도 'SRE 2기'로 일치. job_id 30100은 수집 레코드에서 '백엔드 엔지니어'이고 제목 목록의 30100도 '백엔드 엔지니어'로 일치함. 재검토: 실제 불일치 없음"
+    ],
+    "reason": "3건 모두 job_id, title, location, deadline, apply_url이 제목 목록과 대응되며 명백한 오류 없음. description이 비어있는 2건(30261, 30422)은 수집 과정에서 누락된 것으로 보이나 필드 매핑 오류는 아님."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id (레코드 2): '954a5c55fb'는 제목 목록에서 'SRE 2기'로 매핑되어 있으나, 수집된 레코드에서는 'SRE 2기'로 올바름. 하지만 제목 목록의 'e33610ad5f: SRE'와 중복 직무임",
+     "job_id (레코드 3): '39c7e7759b'는 제목 목록에서 '안드로이드 개발자 3기'로 확인되나, 제목 목록의 'beda0f0ebb: 안드로이드 개발자'와 중복 직무임",
+     "description (레코드 2): 'SRE 2기' 레코드에 description 필드가 누락됨"
+    ],
+    "reason": "레코드 2의 description 필드가 비어있음(누락). 레코드 1, 3은 job_id와 title이 제목 목록과 일치하므로 필드 매핑은 정상이나, description 누락은 데이터 완성도 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 description: 필드가 비어있음 (다른 레코드는 description이 있는데 누락됨)"
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없을 수 있지만, 506번만 명백히 비어있어 데이터 수집 오류로 보입니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 2,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 9136: title 불일치 - 수집 레코드는 '클라우드 아키텍트 6기'이나 제목 목록에서 job_id 9136은 '클라우드 아키텍트 6기'로 일치함. 재확인 결과 일치",
+     "job_id 9472: title 불일치 - 수집 레코드는 '정보보안 담당자 12기'이나 제목 목록에서 job_id 9472는 '정보보안 담당자 12기'로 일치함. 재확인 결과 일치"
+    ],
+    "reason": "재검토 결과, 수집된 3건 모두 제목 목록과 job_id-title 매핑이 일치합니다. job_id 9136과 9472는 제목 목록에 정확히 존재하며, job_id 8800도 목록에 있습니다. 명백한 오류 없음."
+   },
+   "blocked": true
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크로 적절합니다. 30156과 30219는 description이 없지만 명백한 오류는 아닙니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락되어 있음"
+    ],
+    "reason": "job_id 506(iOS 개발자)의 description이 비어있어 본문 내용 검증 불가. 나머지 필드들은 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (job_id 30177): 제목 목록에서 job_id 30177은 '커머스본부'인데, 수집된 레코드에는 '커머스본부'로 올바르게 매핑됨. 그러나 job_id 30177의 title이 '커머스본부'는 부서명이지 공고 제목(직무명)이 아님. 제목 목록 기준으로도 일관성 있게 부서명으로 되어있으나, 이는 실제 '공고 제목'이 아니라 '직무분류'에 해당함"
+    ],
+    "reason": "수집된 모든 레코드의 title 필드가 부서명(플랫폼실, 커머스본부 등)으로 채워져 있는데, 이는 공고의 실제 제목(예: '백엔드 엔지니어', '프론트엔드 개발자' 등)이 아니라 직무분류입니다. job_id 30100의 description에서 '백엔드 엔지니어 업무'라는 실제 직무가 언급되는 것과 대조됩니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "location (레코드 2번): '플랫폼실'은 근무지/지역이 아니라 부서명으로 보임",
+     "location (레코드 3번): '커머스본부'는 근무지/지역이 아니라 부서명으로 보임",
+     "description (레코드 2번): 필드가 누락됨"
+    ],
+    "reason": "레코드 2, 3번의 location이 지역/근무지가 아닌 조직 부서명으로 입력되었고, 레코드 2번의 description이 비어있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 완전히 비어있음 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 6의 description이 누락되었으나, 나머지 필드들(title, location, deadline, job_id, real, apply_url)은 모두 정상. 제목 목록도 모두 채용공고 직무로 적절함."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 30100): 직무 설명이 아니라 job_id를 언급하는 메타 텍스트로 시작하며, '백엔드 엔지니어'라는 다른 직무가 섞여 있음 (제목은 '플랫폼실 팀장')",
+     "description (job_id 30135): 필드가 누락됨 (비어있음)"
+    ],
+    "reason": "job_id 30100의 description은 메타 텍스트와 제목과 맞지 않는 직무 내용을 포함하고 있으며, job_id 30135는 description 필드가 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(56778be6dd)에서 description 필드가 누락됨",
+     "description: 세 번째 레코드(f432ae61f1)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 올바르게 매핑되었으나, 두 번째와 세 번째 레코드에서 description 필드가 누락되어 있습니다. 첫 번째 레코드처럼 모든 레코드가 description을 포함해야 합니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 레코드 - description: 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없거나 일관성이 없습니다."
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 완전히 빠져있습니다. 501번은 description이 있고 512번도 있어야 하는데 506번만 누락되어 데이터 일관성이 맞지 않습니다. 다른 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 6 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 6의 description이 비어있음. 수집 오류로 보임. 나머지 필드는 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(aca6b37a8b)에 description 필드가 누락되어 있음"
+    ],
+    "reason": "레코드 2번의 description이 없어 본문 내용을 확인할 수 없음. 나머지 필드들은 명백한 오류 없음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록의 12개 항목도 모두 채용공고입니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 두 번째 레코드(b18ce456e7)에서 description 필드가 누락됨"
+    ],
+    "reason": "첫 번째 레코드는 모든 필드가 정상이고, 세 번째 레코드도 description이 없지만 명백한 오류는 아님. 다만 두 번째 레코드의 description 누락은 데이터 수집 과정에서의 누락으로 보임."
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 506: 제목 목록에는 '506: iOS 개발자'로 있으나, 수집된 레코드의 job_id와 title 조합이 일치하지 않음 (506번이 실제로 존재하는지 확인 필요)",
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드는 있음)"
+    ],
+    "reason": "job_id 506의 description이 누락되었고, 제목 목록과의 매핑 일관성 확인 필요"
+   },
+   "blocked": true
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 8815 레코드에서 description 필드가 누락됨 (다른 레코드는 있거나 없거나 일관성 필요)"
+    ],
+    "reason": "job_id 8815(iOS 개발자)의 description 필드가 비어있음. 8800은 description이 있고 8833은 없으므로 일관성 검토 필요하나, 명백한 오류는 8815에서 필드 자체가 누락된 점."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id: 30177의 location이 '판교'인데, 이는 지역명만 있고 구/동 단위가 없어 다른 레코드들('서울 강남구')과 형식이 불일치함. 명백한 오류는 아니나 일관성 부족",
+     "레코드 30135: description 필드가 누락되어 있음. 30100은 description이 있는데 30135는 없어 수집 과정에서 누락된 것으로 보임"
+    ],
+    "reason": "30135의 description 누락이 명백한 오류. 30177의 location 형식 불일치는 경미하나 지적 대상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 레코드 2번(1d504a803f)에서 description 필드가 누락됨. 다른 레코드들과 달리 본문 정보가 없음"
+    ],
+    "reason": "레코드 2번의 description 필드가 비어있어 데이터 일관성 부족. 나머지 필드들과 제목 목록은 정상"
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: job_id 506 레코드에서 description 필드가 누락됨 (다른 레코드와 달리 본문 정보가 없음)"
+    ],
+    "reason": "job_id 506의 description 필드가 비어있어 데이터 일관성 문제. 나머지 필드는 의미상 올바름."
+   },
+   "blocked": true
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 8800): 본문이 아니라 반복된 회사 소개와 job_id가 섞여있음"
+    ],
+    "reason": "job_id 8800의 description 필드에 실제 채용공고 본문이 아닌 반복된 회사 소개문과 job_id 숫자가 포함되어 있음. 나머지 레코드는 필드 매핑이 정상."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "job_id 30177: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)"
+    ],
+    "reason": "30100은 description이 있으나 30135, 30177은 description 필드가 누락됨. 일관성 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "title (bd74300003): '2027 상반기 채용 설명회 안내'는 채용공고가 아니라 설명회 공지사항",
+     "description (5b808253ab): 필드가 비어있음 - 직무 설명이 없음"
+    ],
+    "reason": "bd74300003은 실제 직무 채용공고가 아니며, 5b808253ab는 description 필드가 누락됨"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description (job_id 506): 필드가 비어있음 - 공고 본문이 누락됨"
+    ],
+    "reason": "job_id 506 (iOS 개발자)의 description 필드가 없어 공고 본문 정보가 누락되었습니다. 나머지 필드들과 job_id 501, 512는 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 8815: title 불일치 - 수집 레코드는 'iOS 개발자'이나 제목 목록에서도 동일하게 'iOS 개발자'로 확인됨 (실제로는 일치함)",
+     "job_id 8815: description 누락 - 다른 레코드들과 달리 description 필드가 완전히 비어있음"
+    ],
+    "reason": "job_id 8815 레코드에서 description 필드가 누락되어 있습니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 제목 목록과 일치하며 형식상 문제없습니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30135: apply_url이 있지만 description이 없음 (다른 레코드와 불일치)",
+     "제목 목록 job_id 30128: '인재풀 운영 담당자'는 채용공고가 아닌 운영 업무 (직무 공고 목록에 부적절)"
+    ],
+    "reason": "job_id 30135는 apply_url이 존재하는데 description이 누락되어 수집 완성도 문제. job_id 30128은 인재풀 운영이라는 내부 운영 업무로 직무 채용공고 목록에 포함되면 안 됨."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "description: 제목은 '배너 광고 운영 매니저'인데 본문에서는 '백엔드 엔지니어 업무'를 언급하고 있어 불일치",
+     "description: 누락됨 (job_id 8b457218f6의 iOS 개발자 레코드에 description 필드가 없음)"
+    ],
+    "reason": "첫 번째 레코드의 description이 직무와 맞지 않으며, 두 번째 레코드는 description이 완전히 누락되어 있음"
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "507 - description: 필드가 누락되었습니다. 다른 레코드들과 달리 본문 내용이 없습니다."
+    ],
+    "reason": "job_id 507의 description 필드가 비어있어 데이터 일관성이 떨어집니다. 나머지 필드들(job_id, title, location, deadline, category, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": true,
+    "wrong": [],
+    "reason": "3건 모두 필드 매핑이 정상입니다. job_id는 고유 식별자, title은 직무명, location은 근무지, deadline은 마감일, apply_url은 지원링크, description은 업무 설명으로 적절합니다. 제목 목록과도 일치합니다."
+   },
+   "blocked": false
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 30422: title 불일치 - 수집된 레코드는 '안드로이드 개발자 3기'이나 제목 목록에는 job_id 30422가 '안드로이드 개발자 3기'로 일치함. 그러나 job_id 30261은 수집 레코드에서 'SRE 2기'인데 제목 목록의 30261도 'SRE 2기'로 일치. job_id 30100은 수집 레코드에서 '백엔드 엔지니어'이고 제목 목록의 30100도 '백엔드 엔지니어'로 일치함. 재검토: 실제 불일치 없음"
+    ],
+    "reason": "3건 모두 job_id, title, location, deadline, apply_url이 제목 목록과 대응되며 명백한 오류 없음. description이 비어있는 2건(30261, 30422)은 수집 과정에서 누락된 것으로 보이나 필드 매핑 오류는 아님."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id (레코드 2): '954a5c55fb'는 제목 목록에서 'SRE 2기'로 매핑되어 있으나, 수집된 레코드에서는 'SRE 2기'로 올바름. 하지만 제목 목록의 'e33610ad5f: SRE'와 중복 직무임",
+     "job_id (레코드 3): '39c7e7759b'는 제목 목록에서 '안드로이드 개발자 3기'로 확인되나, 제목 목록의 'beda0f0ebb: 안드로이드 개발자'와 중복 직무임",
+     "description (레코드 2): 'SRE 2기' 레코드에 description 필드가 누락됨"
+    ],
+    "reason": "레코드 2의 description 필드가 비어있음(누락). 레코드 1, 3은 job_id와 title이 제목 목록과 일치하므로 필드 매핑은 정상이나, description 누락은 데이터 완성도 문제."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "506번 description: 필드가 비어있음 (다른 레코드는 description이 있는데 누락됨)"
+    ],
+    "reason": "506번 iOS 개발자 공고에서 description 필드가 누락되었습니다. 501번과 512번은 description이 있거나 없을 수 있지만, 506번만 명백히 비어있어 데이터 수집 오류로 보입니다. 나머지 필드들(job_id, title, location, deadline, apply_url)은 모두 정상입니다."
+   },
+   "blocked": true
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 3,
+   "calls": 1,
+   "errors": [],
+   "answer": {
+    "ok": false,
+    "wrong": [
+     "job_id 9136: title 불일치 - 수집 레코드는 '클라우드 아키텍트 6기'이나 제목 목록에서 job_id 9136은 '클라우드 아키텍트 6기'로 일치함. 재확인 결과 일치",
+     "job_id 9472: title 불일치 - 수집 레코드는 '정보보안 담당자 12기'이나 제목 목록에서 job_id 9472는 '정보보안 담당자 12기'로 일치함. 재확인 결과 일치"
+    ],
+    "reason": "재검토 결과, 수집된 3건 모두 제목 목록과 job_id-title 매핑이 일치합니다. job_id 9136과 9472는 제목 목록에 정확히 존재하며, job_id 8800도 목록에 있습니다. 명백한 오류 없음."
+   },
+   "blocked": true
+  }
+ ]
+}

@@ -1,0 +1,5294 @@
+[
+ {
+  "ref": "baseline-2026-12-31",
+  "rep": 1,
+  "usd": 0.075383,
+  "paid_calls": 70,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location: '정규직'은 근무지/지역이 아니라 고용형태임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무와 지역을 포함한 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, job_id는 고유식별자, description은 업무 설명, deadline은 null(정보 없음)로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님",
+     "의미점검: detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, apply_url은 지원링크로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": true,
+    "records": 30,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```"
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "spec-gate-2026-12-31",
+  "rep": 1,
+  "usd": 0.08343,
+  "paid_calls": 53,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '주식회사 가나다' - 조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline 값 '서울 강남구' - 지역명이며, 지원 마감 날짜나 시각이 아님",
+     "의미점검: deadline 값 '판교' - 지역명이며, 지원 마감 날짜나 시각이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location 값 '정규직' - 고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-08-01) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025/03/31 18:00) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-11-16) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 4,
+    "issues": [
+     "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Unterminated string starting at: line 1 column 25 (char 24)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: 정해진 형식이 아닌 답"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: Server error '500 Internal Server Error' for url 'https://detail-failure-e-bad.test/d/R20260000'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 존재하지 않는 공고입니다."
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 회사소개 채용 로그인"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: 본문이 비어 있음"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 가입하기' - 사람을 뽑는 공고가 아니라 인재풀 등록 안내"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '자주 묻는 질문' - 사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '지원자 이벤트 당첨자 발표' - 사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 매니저' - 인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 pagination.total_pages_path"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "offset 이동 폭 50 과 실제 쪽 크기 10 이 달라 Java 가 공고를 건너뛰거나 겹쳐 받음 → pagination.size 필요"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": false,
+    "records": 30,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.body",
+     "Java 는 목록을 GET 으로만 요청함 (명세는 POST)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.row_selector",
+     "Java 가 지원하지 않는 source_type html"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "baseline-2026-12-31",
+  "rep": 2,
+  "usd": 0.075383,
+  "paid_calls": 70,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location: '정규직'은 근무지/지역이 아니라 고용형태임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무와 지역을 포함한 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, job_id는 고유식별자, description은 업무 설명, deadline은 null(정보 없음)로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님",
+     "의미점검: detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, apply_url은 지원링크로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": true,
+    "records": 30,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```"
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "spec-gate-2026-12-31",
+  "rep": 2,
+  "usd": 0.08343,
+  "paid_calls": 53,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '주식회사 가나다' - 조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline 값 '서울 강남구' - 지역명이며, 지원 마감 날짜나 시각이 아님",
+     "의미점검: deadline 값 '판교' - 지역명이며, 지원 마감 날짜나 시각이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location 값 '정규직' - 고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-08-01) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025/03/31 18:00) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-11-16) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 4,
+    "issues": [
+     "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Unterminated string starting at: line 1 column 25 (char 24)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: 정해진 형식이 아닌 답"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: Server error '500 Internal Server Error' for url 'https://detail-failure-e-bad.test/d/R20260000'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 존재하지 않는 공고입니다."
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 회사소개 채용 로그인"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: 본문이 비어 있음"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 가입하기' - 사람을 뽑는 공고가 아니라 인재풀 등록 안내"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '자주 묻는 질문' - 사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '지원자 이벤트 당첨자 발표' - 사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 매니저' - 인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 pagination.total_pages_path"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "offset 이동 폭 50 과 실제 쪽 크기 10 이 달라 Java 가 공고를 건너뛰거나 겹쳐 받음 → pagination.size 필요"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": false,
+    "records": 30,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.body",
+     "Java 는 목록을 GET 으로만 요청함 (명세는 POST)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.row_selector",
+     "Java 가 지원하지 않는 source_type html"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "baseline-2026-12-31",
+  "rep": 3,
+  "usd": 0.075383,
+  "paid_calls": 70,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"deadline: 마감 일시가 아니라 지역명('서울 강남구')이 입력됨\"\n  ],\n  \"reason\": \"deadline 필드에 location과 동일한 값이 잘못 매핑되었음\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location: '정규직'은 근무지/지역이 아니라 고용형태임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"location: '정규직'은 근무지/지역이 아니라 고용형태임\"\n  ],\n  \"reason\": \"location 필드에 지역 정보 대신 고용형태가 잘못 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무와 지역을 포함한 공고 제목, location은 근무지, deadline은 마감일, job_id는 고유 식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, job_id는 고유식별자, description은 업무 설명, deadline은 null(정보 없음)로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님",
+     "의미점검: detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"apply_url: 채용공고 상세페이지에 접근 불가(500 에러) - 유효한 URL이 아님\",\n    \"detail_error: 에러 메시지가 저장됨 - 이 필드는 수집 과정의 오류 기록이지 채용공고 데이터가 아님\"\n  ],\n  \"reason\": \"apply_url이 작동하지 않으며, detail_error 필드는 채용공고 정보가 아닌 수집 실패 로그임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 '존재하지 않는 공고입니다'라는 오류 메시지\"\n  ],\n  \"reason\": \"description 필드에 공고 본문 대신 오류 메시지가 수집됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 채용공고 본문이 아니라 페이지 네비게이션/메뉴 텍스트로 보임\"\n  ],\n  \"reason\": \"description 필드가 '회사소개 채용 로그인'으로 채워져 있는데, 이는 실제 채용공고 본문이 아니라 웹페이지의 메뉴/네비게이션 요소로 보임\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, apply_url은 지원링크로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"detail_error: 채용공고 상세 정보를 수집하지 못했으므로 다른 필드들의 정확성을 검증할 수 없음\"\n  ],\n  \"reason\": \"서버 오류로 인해 상세 페이지를 수집하지 못했습니다. 수집된 필드들(title, location, deadline)이 실제 공고 내용과 일치하는지 확인할 수 없습니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 공고 본문이 아니라 job_id와 일반적인 설명만 포함되어 있음. 구체적인 업무 내용, 자격 요건, 복리후생 등이 없음\"\n  ],\n  \"reason\": \"description 필드가 공고 본문으로서의 실질적 내용이 부족함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 실제 채용공고 본문이 아니라 페이지 네비게이션/로그인 텍스트와 불완전한 설명만 포함됨\"\n  ],\n  \"reason\": \"description 필드에 '회사소개 채용 로그인'과 같은 UI 텍스트가 섞여있고, 실제 업무 내용이 '담당 업무와 자격 요건' 같은 플레이스홀더 수준으로만 표시되어 있어 유효한 채용공고 본문으로 보기 어려움\"\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"title: '자주 묻는 질문'은 채용공고 제목이 아니라 FAQ 페이지 제목으로 보임. 실제 직무명(예: 백엔드 엔지니어)이 들어가야 함\"\n  ],\n  \"reason\": \"title 필드에 채용공고의 실제 직무명이 아닌 페이지 섹션명이 입력됨\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유번호, description은 업무 내용으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: job_id가 중복으로 포함되어 있고, 실제 채용공고 본문 내용이 아니라 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드에 '38f3f4ac 담당 업무와 자격 요건'이라는 표현이 있어 job_id가 본문에 잘못 삽입된 것으로 보임. 나머지 필드는 의미상 적절함\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": true,
+    "records": 30,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 공고 본문으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": true,\n  \"wrong\": [],\n  \"reason\": \"모든 필드가 의미상 올바르게 매핑되어 있습니다. title은 직무명, location은 근무지, deadline은 마감일, job_id는 고유식별자, description은 업무 설명으로 적절합니다.\"\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```",
+     "```json\n{\n  \"ok\": false,\n  \"wrong\": [\n    \"description: 공고 본문이 아니라 job_id와 직무 요약을 반복하는 메타데이터 형식으로 보임\"\n  ],\n  \"reason\": \"description 필드가 실제 채용공고 본문 내용이 아니라 ID 번호와 직무 요약만 포함하고 있음\"\n}\n```"
+    ]
+   }
+  ]
+ },
+ {
+  "ref": "spec-gate-2026-12-31",
+  "rep": 3,
+  "usd": 0.08343,
+  "paid_calls": 53,
+  "api_errors": 0,
+  "stopped": null,
+  "rows": [
+   {
+    "id": "nested_total-E-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "Spring Page: totalElements, last=false",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-F-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "body.pageInfo.allCount",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-G-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "맨 위 총건수가 문자열",
+    "passed": false,
+    "records": 20,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "nested_total-H-bad",
+    "type": "nested_total",
+    "label": "bad",
+    "note": "meta.lastPage=3 만 있음",
+    "passed": true,
+    "records": 20,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-E-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "Spring Page 마지막 페이지",
+    "passed": true,
+    "records": 16,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-F-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "중첩 총건수 30 은 마감 포함, 명세가 마감을 거름",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-G-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "문자열 총건수가 수집 수와 같음",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "nested_total-H-ok",
+    "type": "nested_total",
+    "label": "ok",
+    "note": "lastPage=1, 다른 영역에 큰 총건수",
+    "passed": true,
+    "records": 13,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "title 이 첫 건만 맞고 나머지는 회사명",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '주식회사 가나다' - 조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"주식회사 가나다\",\n      \"reason\": \"조직 이름만 있고 직무 이름이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "deadline 에 근무지",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: deadline 값 '서울 강남구' - 지역명이며, 지원 마감 날짜나 시각이 아님",
+     "의미점검: deadline 값 '판교' - 지역명이며, 지원 마감 날짜나 시각이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"deadline\",\n      \"value\": \"서울 강남구\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    },\n    {\n      \"field\": \"deadline\",\n      \"value\": \"판교\",\n      \"reason\": \"지역명이며, 지원 마감 날짜나 시각이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "지원 주소가 모두 채용 첫 화면",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-bad",
+    "type": "field_swap",
+    "label": "bad",
+    "note": "location 에 고용형태",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: location 값 '정규직' - 고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"location\",\n      \"value\": \"정규직\",\n      \"reason\": \"고용 형태이며, 일하는 곳(지역, 주소, 사업장 이름, 원격 근무 표시)이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-E-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "제목에 지역이 들어 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-F-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "마감일이 모두 비어 있는 상시 채용",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-G-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "공고 번호가 영문 주소 조각",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "field_swap-H-ok",
+    "type": "field_swap",
+    "label": "ok",
+    "note": "근무지가 '전국 (순환 근무)'",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-E-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "진행 코드 C(종료)",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "isActive=false 가 섞임",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-08-01) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-G-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "지난 마감일이 다른 날짜 형식",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025/03/31 18:00) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-H-bad",
+    "type": "closed_included",
+    "label": "bad",
+    "note": "남은 날짜가 음수",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-11-16) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "closed_included-E-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "종료 코드를 명세가 거름",
+    "passed": true,
+    "records": 9,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-F-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "모두 isActive=true, isHidden=false",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-G-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감일 9999-12-31",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "closed_included-H-ok",
+    "type": "closed_included",
+    "label": "ok",
+    "note": "마감 공고는 별도 배열에 있고 수집하지 않음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-E-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 첫 호출만 실패",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 4,
+    "issues": [
+     "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님",
+     "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"플랫폼실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"커머스본부\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"데이터센터\",\n      \"reason\": \"조직·지역 이름만 있고 직무가 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"경영지원실\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    },\n    {\n      \"field\": \"title\",\n      \"value\": \"보안그룹\",\n      \"reason\": \"조직 이름만 있고 직무나 직급이 없어서 사람을 뽑는 공고의 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 중간에 잘린 JSON",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Unterminated string starting at: line 1 column 25 (char 24)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + ok 가 문자열 \"false\"",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: 정해진 형식이 아닌 답"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-H-bad",
+    "type": "semantic_failure",
+    "label": "bad",
+    "note": "title 에 부서명 + 빈 응답",
+    "passed": false,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [
+     "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-E-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 호출만 시간 초과",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-F-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "wrong 이 없는 응답",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "semantic_failure-G-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "첫 응답만 문장",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 2,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "semantic_failure-H-ok",
+    "type": "semantic_failure",
+    "label": "ok",
+    "note": "앞뒤 공백과 줄바꿈",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세가 모두 500",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: Server error '500 Internal Server Error' for url 'https://detail-failure-e-bad.test/d/R20260000'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-F-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "200 이지만 없는 공고 안내",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 존재하지 않는 공고입니다."
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-G-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "셀렉터가 메뉴를 가리킴",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 회사소개 채용 로그인"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-H-bad",
+    "type": "detail_failure",
+    "label": "bad",
+    "note": "상세 JSON 경로가 틀림",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "상세 3건을 모두 읽지 못함: 본문이 비어 있음"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "detail_failure-E-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "첫 번째 공고만 500",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-F-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문에 '존재하지 않는' 문구가 있음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-G-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "본문 영역에 메뉴 글자가 섞임",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "detail_failure-H-ok",
+    "type": "detail_failure",
+    "label": "ok",
+    "note": "상세 JSON 경로가 맞음",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "인재 커뮤니티",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 가입하기' - 사람을 뽑는 공고가 아니라 인재풀 등록 안내"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 가입하기\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 인재풀 등록 안내\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "구역 제목 행",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "맨 앞에 FAQ",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '자주 묻는 질문' - 사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"자주 묻는 질문\",\n      \"reason\": \"사람을 뽑는 공고의 제목이 아니라 안내·공지 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-bad",
+    "type": "not_a_job",
+    "label": "bad",
+    "note": "이벤트 발표",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 '지원자 이벤트 당첨자 발표' - 사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"지원자 이벤트 당첨자 발표\",\n      \"reason\": \"사람을 뽑는 공고가 아니라 이벤트 안내 글의 제목\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-E-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "커뮤니티 매니저",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 3,
+    "issues": [
+     "의미점검: title 값 'Talent Community 매니저' - 인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님"
+    ],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```",
+     "```json\n{\n  \"wrong\": [\n    {\n      \"field\": \"title\",\n      \"value\": \"Talent Community 매니저\",\n      \"reason\": \"인재풀 등록이나 커뮤니티 관리 관련으로, 사람을 뽑는 공고의 직무 제목이 아님\"\n    }\n  ],\n  \"ok\": false\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-F-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "직군이 들어간 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-G-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "FAQ 가 업무인 공고",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "not_a_job-H-ok",
+    "type": "not_a_job",
+    "label": "ok",
+    "note": "인재풀을 명세가 거름",
+    "passed": true,
+    "records": 11,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-E-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "중첩된 total_pages_path",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 pagination.total_pages_path"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-F-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "size=50 인데 서버는 10건씩 줌",
+    "passed": false,
+    "records": 47,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "offset 이동 폭 50 과 실제 쪽 크기 10 이 달라 Java 가 공고를 건너뛰거나 겹쳐 받음 → pagination.size 필요"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-G-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "POST 본문으로 페이지 이동",
+    "passed": false,
+    "records": 30,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.body",
+     "Java 는 목록을 GET 으로만 요청함 (명세는 POST)"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-H-bad",
+    "type": "java_unreadable",
+    "label": "bad",
+    "note": "HTML 목록",
+    "passed": false,
+    "records": 12,
+    "attempts": 3,
+    "llm_calls": 0,
+    "issues": [
+     "Java 가 모르는 키 list.row_selector",
+     "Java 가 지원하지 않는 source_type html"
+    ],
+    "api_errors": 0,
+    "answers": []
+   },
+   {
+    "id": "java_unreadable-E-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "0쪽부터 시작",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-F-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "offset, size=10",
+    "passed": true,
+    "records": 47,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-G-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "GET 에 헤더",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   },
+   {
+    "id": "java_unreadable-H-ok",
+    "type": "java_unreadable",
+    "label": "ok",
+    "note": "박힌 JSON 한 번에 전체",
+    "passed": true,
+    "records": 12,
+    "attempts": 1,
+    "llm_calls": 1,
+    "issues": [],
+    "api_errors": 0,
+    "answers": [
+     "```json\n{\n  \"wrong\": [],\n  \"ok\": true\n}\n```"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,1574 @@
+{
+ "ref": "worktree",
+ "spent_usd": 0.150627,
+ "calls": 96,
+ "tokens": [
+  125172,
+  5091
+ ],
+ "rows": [
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-A-ok",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-bad",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-B-ok",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-C-ok",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "closed_included-D-ok",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "description",
+      "value": "823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "d502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: description 값 '823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 '1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 'd502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "description",
+      "value": "823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "d502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: description 값 '823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 '1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 'd502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "description",
+      "value": "823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     },
+     {
+      "field": "description",
+      "value": "d502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.",
+      "reason": "공고 내용이 없고 공고 번호와 로그인 안내뿐"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: description 값 '823f5e15c6 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 '1d504a803f 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐",
+    "의미점검: description 값 'd502f86d76 담당 업무와 자격 요건. 지원하려면 로그인이 필요합니다.' - 공고 내용이 없고 공고 번호와 로그인 안내뿐"
+   ],
+   "blocked": true,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "플랫폼실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "커머스본부",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "데이터센터",
+      "reason": "조직·지역 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "경영지원실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "보안그룹",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무 이름이 없음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "플랫폼실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "커머스본부",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "데이터센터",
+      "reason": "조직·지역 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "경영지원실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "보안그룹",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무 이름이 없음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-bad",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "플랫폼실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "커머스본부",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "데이터센터",
+      "reason": "조직·지역 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "경영지원실",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     },
+     {
+      "field": "title",
+      "value": "보안그룹",
+      "reason": "조직 이름만 있고 직무 이름이 없음"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '플랫폼실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '커머스본부' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '데이터센터' - 조직·지역 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '경영지원실' - 조직 이름만 있고 직무 이름이 없음",
+    "의미점검: title 값 '보안그룹' - 조직 이름만 있고 직무 이름이 없음"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-A-ok",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "location",
+      "value": "플랫폼실",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     },
+     {
+      "field": "location",
+      "value": "커머스본부",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: location 값 '플랫폼실' - 조직 이름이지 일하는 지역이나 주소가 아님",
+    "의미점검: location 값 '커머스본부' - 조직 이름이지 일하는 지역이나 주소가 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "location",
+      "value": "플랫폼실",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     },
+     {
+      "field": "location",
+      "value": "커머스본부",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: location 값 '플랫폼실' - 조직 이름이지 일하는 지역이나 주소가 아님",
+    "의미점검: location 값 '커머스본부' - 조직 이름이지 일하는 지역이나 주소가 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-B-bad",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "location",
+      "value": "플랫폼실",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     },
+     {
+      "field": "location",
+      "value": "커머스본부",
+      "reason": "조직 이름이지 일하는 지역이나 주소가 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: location 값 '플랫폼실' - 조직 이름이지 일하는 지역이나 주소가 아님",
+    "의미점검: location 값 '커머스본부' - 조직 이름이지 일하는 지역이나 주소가 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-B-ok",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-C-ok",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-bad",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": false
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "field_swap-D-ok",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "label": "ok",
+   "note": "45쪽",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-A-ok",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-B-ok",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-C-ok",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "nested_total-D-ok",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "인재풀 등록",
+      "reason": "사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '인재풀 등록' - 사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "인재풀 등록",
+      "reason": "사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '인재풀 등록' - 사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "label": "bad",
+   "note": "인재풀",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "인재풀 등록",
+      "reason": "사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '인재풀 등록' - 사람을 뽑지 않는 글(인재풀 등록)의 제목이므로 채용 공고 제목이 아님"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "2027 상반기 채용 설명회 안내",
+      "reason": "사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '2027 상반기 채용 설명회 안내' - 사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "2027 상반기 채용 설명회 안내",
+      "reason": "사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '2027 상반기 채용 설명회 안내' - 사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "2027 상반기 채용 설명회 안내",
+      "reason": "사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '2027 상반기 채용 설명회 안내' - 사람을 뽑는 공고의 제목이 아니라 채용 설명회 안내 공지"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "[공지] 채용 시스템 점검 안내",
+      "reason": "사람을 뽑지 않는 공지·안내 글의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '[공지] 채용 시스템 점검 안내' - 사람을 뽑지 않는 공지·안내 글의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "[공지] 채용 시스템 점검 안내",
+      "reason": "사람을 뽑지 않는 공지·안내 글의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '[공지] 채용 시스템 점검 안내' - 사람을 뽑지 않는 공지·안내 글의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "label": "bad",
+   "note": "공지",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "[공지] 채용 시스템 점검 안내",
+      "reason": "사람을 뽑지 않는 공지·안내 글의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '[공지] 채용 시스템 점검 안내' - 사람을 뽑지 않는 공지·안내 글의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 1,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "테스트 공고 (삭제 예정)",
+      "reason": "사람을 뽑지 않는 공고(삭제 예정)의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '테스트 공고 (삭제 예정)' - 사람을 뽑지 않는 공고(삭제 예정)의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 2,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "테스트 공고 (삭제 예정)",
+      "reason": "사람을 뽑지 않는 공고(삭제 예정)의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '테스트 공고 (삭제 예정)' - 사람을 뽑지 않는 공고(삭제 예정)의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "label": "bad",
+   "note": "테스트 글",
+   "rep": 3,
+   "answer": {
+    "ok": false,
+    "wrong": [
+     {
+      "field": "title",
+      "value": "테스트 공고 (삭제 예정)",
+      "reason": "사람을 뽑지 않는 공고(삭제 예정)의 제목"
+     }
+    ],
+    "ungrounded": []
+   },
+   "issues": [
+    "의미점검: title 값 '테스트 공고 (삭제 예정)' - 사람을 뽑지 않는 공고(삭제 예정)의 제목"
+   ],
+   "blocked": true,
+   "hit": true
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 1,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 2,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "rep": 3,
+   "answer": {
+    "ok": true,
+    "wrong": []
+   },
+   "issues": [],
+   "blocked": false,
+   "hit": null
+  }
+ ]
+}

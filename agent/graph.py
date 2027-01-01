@@ -17,6 +17,7 @@ from __future__ import annotations
 from langgraph.graph import StateGraph, END
 from agent.state import AgentState
 from agent import nodes
+from agent.runlog import timed
 
 
 def _build() -> StateGraph:
@@ -33,7 +34,7 @@ def _build() -> StateGraph:
         ("finalize",        nodes.finalize),
         ("to_human",        nodes.to_human),
     ]:
-        b.add_node(name, fn)
+        b.add_node(name, timed(name, fn))   # 관찰 전용 (기록이 꺼져 있으면 fn 그대로)
 
     # 진입점
     b.set_entry_point("probe")

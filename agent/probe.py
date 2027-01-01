@@ -11,6 +11,7 @@
 from __future__ import annotations
 import json
 import re
+from agent.java_contract import MAX_PAGES
 
 ATS_HINTS = {
     "greenhouse": ["gh_jid", "greenhouse.io", "boards.greenhouse.io"],
@@ -49,7 +50,7 @@ BROWSER_HEADERS = {
 def _get(client, url, timeout=20.0, **kw):
     """주입된 client(.request) 우선, 없으면 httpx 로 GET. (status, ctype, text) 반환."""
     if client is not None:
-        r = client.request("GET", url, **kw)
+        r = client.request("GET", url, timeout=timeout, **kw)
     else:
         import httpx
         with httpx.Client(headers=BROWSER_HEADERS, follow_redirects=True) as c:
@@ -86,8 +87,37 @@ _OFFSET_PARAMS = {"firstindex", "offset", "start", "skip", "from", "startindex",
 _PAGE_PARAMS = {"page", "pageno", "pagenumber", "currentpage", "pageindex", "pageidx"}
 _SIZE_PARAMS = {"pagesize", "size", "limit", "count", "rows", "perpage", "per_page"}
 _TOTAL_KEYS = {"totalcount", "total", "totalelements", "total_count", "totaldatacount",
-               "totalrows", "recordcount", "allcount", "totalsize", "total_size"}
+               "totalrows", "recordcount", "allcount", "totalsize", "total_size",
+               "totalcnt", "totalitems", "totalrecords", "totaljobcount"}   # 뒤 4개는 백엔드 DeclarativeCrawler 와 맞춤
+_PAGE_INFO_KEYS = {"page", "paging", "pagination", "pageinfo", "meta"}
+_HAS_NEXT_KEYS = {"hasnext", "hasnextpage", "hasmore"}
 _TOTAL_PAGES_KEYS = {"totalpages", "pagecount", "lastpage", "total_pages", "totalpagecnt"}
+
+
+def _near_list(doc, path):
+    """공고 배열을 감싼 객체들과 그 바로 아래 paging·meta 류의 (정규화한 키, 값). 백엔드 findTotal 과 같은 범위.
+    다른 영역(뉴스, 통계 등)의 총건수는 보지 않는다."""
+    norm = lambda k: str(k).lower().replace("_", "").replace("-", "")
+    for key in (path or "").split("."):
+        if not isinstance(doc, dict):
+            return
+        for k, v in doc.items():
+            yield norm(k), v
+            if isinstance(v, dict) and norm(k) in _PAGE_INFO_KEYS:
+                yield from ((norm(k2), v2) for k2, v2 in v.items())
+        doc = doc.get(key)
+
+
+def list_total(doc, path):
+    """공고 배열 근처에 적힌 총건수(숫자 또는 숫자 문자열) 중 가장 큰 값. 없으면 None."""
+    out = [int(v) for k, v in _near_list(doc, path) if k in _TOTAL_KEYS and not isinstance(v, bool)
+           and (isinstance(v, (int, float)) or isinstance(v, str) and re.fullmatch(r"\d{1,9}", v))]
+    return max(out, default=None)
+
+
+def has_next_page(doc, path):
+    """공고 배열 근처에 다음 쪽이 있다고 적혀 있으면 True."""
+    return any(k in _HAS_NEXT_KEYS and v is True for k, v in _near_list(doc, path))
 
 
 def _find_main_array(data):
@@ -98,6 +128,11 @@ def _find_main_array(data):
         for v in data.values():
             if isinstance(v, list) and len(v) > 0 and isinstance(v[0], dict):
                 return v, len(v)
+        for v in data.values():             # {"result": {"list": [...]}} 처럼 한 겹 이상 안에 있을 때
+            if isinstance(v, dict):
+                arr, n = _find_main_array(v)
+                if n:
+                    return arr, n
     return None, 0
 
 
@@ -134,12 +169,13 @@ def detect_pagination(data, params: dict | None = None) -> dict:
 
     Returns:
         {"type": "none"}
-        {"type": "offset", "param": "firstIndex", "start": 0}
-        {"type": "page_number", "param": "page", "start": 1, "total_pages_path": "totalPages"}
+        {"type": "offset", "param": "firstIndex", "start": 0, "size": 10}
+        {"type": "page_number", "param": "page", "start": 1}
+    size, max_pages 는 운영 Java 엔진의 기본값(100건, 50쪽)으로 부족할 수 있을 때 적는다.
     """
     params = params or {}
     _, array_len = _find_main_array(data)
-    total, total_pages, total_pages_key = _find_total(data)
+    total, total_pages, _ = _find_total(data)
 
     # total <= array_len 이면 한 번에 전부 옴 → 페이지네이션 불필요
     if total is not None and total <= array_len:
@@ -148,18 +184,19 @@ def detect_pagination(data, params: dict | None = None) -> dict:
     # 요청 파라미터에서 offset/page 계열 탐색
     off_param, off_val = _match_param(params, _OFFSET_PARAMS)
     pg_param, pg_val = _match_param(params, _PAGE_PARAMS)
-    size_param, size_val = _match_param(params, _SIZE_PARAMS)
+    if total_pages is None and total is not None and array_len:
+        total_pages = -(-total // array_len)
+    # 공고가 늘어도 버티게 두 배로 적는다
+    more = {"max_pages": total_pages * 2} if total_pages and total_pages >= MAX_PAGES else {}
 
     # offset 계열 파라미터가 있으면 offset 타입
     if off_param is not None:
-        return {"type": "offset", "param": off_param, "start": off_val if off_val is not None else 0}
+        size = {"size": array_len} if array_len else {}
+        return {"type": "offset", "param": off_param, "start": off_val if off_val is not None else 0, **size, **more}
 
     # page 계열 파라미터가 있으면 page_number 타입
     if pg_param is not None:
-        hint = {"type": "page_number", "param": pg_param, "start": pg_val if pg_val is not None else 1}
-        if total_pages_key:
-            hint["total_pages_path"] = total_pages_key
-        return hint
+        return {"type": "page_number", "param": pg_param, "start": pg_val if pg_val is not None else 1, **more}
 
     # 파라미터에는 없지만 total > array_len 이면 페이지네이션 필요 확정
     # (파라미터 이름을 못 찾은 경우: POST body 안에 있을 수 있음)
@@ -329,7 +366,8 @@ def probe_site(company: str, entry_url: str, client=None) -> dict:
             # (분석 때 1회만. 미설치/실패 시 None → Mode B 로.)
             try:
                 from agent.browser_probe import discover_api
-                hit = discover_api(entry_url)
+                finder = getattr(client, "discover_api", None)   # 녹화·재생 클라이언트면 거기로
+                hit = finder(entry_url, discover_api) if finder else discover_api(entry_url)
             except Exception:
                 hit = None
             if hit:
