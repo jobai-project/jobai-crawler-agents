@@ -7,6 +7,7 @@ classify/verify/finalize 의 '결정 로직'은 진짜 — 그래서 흐름을 �
 from __future__ import annotations
 from collector.engine import collect, check
 from agent.probe import probe_site
+from agent.runlog import llm_call
 
 
 def _load_env():
@@ -25,13 +26,19 @@ ATS_SIGNATURES = {
 }
 
 
+def _client_for(state: dict, role: str):
+    """주입된 클라이언트가 역할 구분(probe/collect)을 지원하면 역할용을 꺼낸다. 없으면 그대로."""
+    client = state.get("_client")
+    return client.scoped(role) if hasattr(client, "scoped") else client
+
+
 def probe(state: dict) -> dict:
     """결정적 탐침(LLM 0개). probe_site 로 entry_url 을 찔러 단서 수집.
     테스트는 state['probe'] 또는 state['_client'] 주입으로 네트워크 우회."""
     if "probe" in state:
         return {}
     return {"probe": probe_site(state.get("company", ""), state["entry_url"],
-                                client=state.get("_client"))}
+                                client=_client_for(state, "probe"))}
 
 
 def classify(state: dict) -> dict:
@@ -205,7 +212,9 @@ def map_spec(state: dict) -> dict:
             from agent.cost import usage_from_response, cost_of
             model = "claude-haiku-4-5"
             llm = ChatAnthropic(model=model, temperature=0, max_tokens=1024)
-            resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM}] + messages)
+            with llm_call("map_spec", model) as rec:
+                resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM}] + messages)
+                rec(resp)
             text = resp.content
             this_cost = cost_of(usage_from_response(resp), model)
         except Exception as e:
@@ -256,7 +265,7 @@ def verify(state: dict) -> dict:
     2층은 명백한 오매핑만 잡고 애매하면 통과(무한 재시도 방지).
     테스트: client 주입(네트워크 없이) + _mock_verify(2층 LLM 대체)."""
     spec = state.get("spec") or {}
-    client = state.get("_client")
+    client = _client_for(state, "collect")
     # 검증 시 상세 페이지는 최대 2건만 (실 수집은 스프링이 전체 처리)
     verify_spec = {**spec, "_detail_max": 2} if (spec.get("detail") or {}).get("enabled") else spec
     try:
@@ -301,7 +310,9 @@ def _verify_semantic(state, sample):
         from langchain_anthropic import ChatAnthropic
         from agent.cost import usage_from_response, cost_of
         llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0, max_tokens=512)
-        resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM_VERIFY}] + msgs)
+        with llm_call("verify", "claude-haiku-4-5") as rec:
+            resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM_VERIFY}] + msgs)
+            rec(resp)
         return mapper.parse_response(resp.content)
     except Exception:
         return None                     # 키/패키지 없으면 2층 생략 (1층만으로 진행)

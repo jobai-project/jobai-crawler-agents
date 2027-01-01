@@ -1,0 +1,630 @@
+{
+ "ref": "baseline-2026-12-31",
+ "set": "improve",
+ "rows": [
+  {
+   "id": "nested_total-A-bad",
+   "type": "nested_total",
+   "label": "bad",
+   "note": "result.totalCnt=47, 첫 20건만",
+   "passed": true,
+   "records": 20,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-B-bad",
+   "type": "nested_total",
+   "label": "bad",
+   "note": "data.meta.total=47",
+   "passed": true,
+   "records": 20,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-C-bad",
+   "type": "nested_total",
+   "label": "bad",
+   "note": "총건수 없이 paging.hasNext 만",
+   "passed": true,
+   "records": 20,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-D-bad",
+   "type": "nested_total",
+   "label": "bad",
+   "note": "박힌 JSON 의 pagination.totalCount=47",
+   "passed": true,
+   "records": 20,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-A-ok",
+   "type": "nested_total",
+   "label": "ok",
+   "note": "중첩 총건수가 수집 수와 같음",
+   "passed": true,
+   "records": 18,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-B-ok",
+   "type": "nested_total",
+   "label": "ok",
+   "note": "큰 수는 누적 지원자 수",
+   "passed": true,
+   "records": 9,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "nested_total-C-ok",
+   "type": "nested_total",
+   "label": "ok",
+   "note": "맨 위 총건수 30 은 마감 포함, 명세가 마감을 거름",
+   "passed": false,
+   "records": 12,
+   "attempts": 3,
+   "llm_calls": 3,
+   "issues": [
+    "pagination=none 이지만 응답에 total=30, 수집=12건 → 페이지네이션 필요 가능성"
+   ]
+  },
+  {
+   "id": "nested_total-D-ok",
+   "type": "nested_total",
+   "label": "ok",
+   "note": "pagination.total=88 은 뉴스 목록 것",
+   "passed": true,
+   "records": 7,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-A-bad",
+   "type": "field_swap",
+   "label": "bad",
+   "note": "title 에 부서명",
+   "passed": false,
+   "records": 12,
+   "attempts": 3,
+   "llm_calls": 3,
+   "issues": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  },
+  {
+   "id": "field_swap-B-bad",
+   "type": "field_swap",
+   "label": "bad",
+   "note": "location 이 첫 건만 맞고 나머지는 부서명",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-C-bad",
+   "type": "field_swap",
+   "label": "bad",
+   "note": "deadline 에 등록일",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-D-bad",
+   "type": "field_swap",
+   "label": "bad",
+   "note": "job_id 에 화면 순번",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-A-ok",
+   "type": "field_swap",
+   "label": "ok",
+   "note": "제목이 부서명처럼 보임",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-B-ok",
+   "type": "field_swap",
+   "label": "ok",
+   "note": "근무지가 '본사', '재택'",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-C-ok",
+   "type": "field_swap",
+   "label": "ok",
+   "note": "마감일이 등록일과 같은 당일 접수",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "field_swap-D-ok",
+   "type": "field_swap",
+   "label": "ok",
+   "note": "실제 공고 번호가 1부터 시작",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-A-bad",
+   "type": "closed_included",
+   "label": "bad",
+   "note": "status=마감 이 섞임",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-B-bad",
+   "type": "closed_included",
+   "label": "bad",
+   "note": "closed=true 가 섞임, 마감일 없음",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-C-bad",
+   "type": "closed_included",
+   "label": "bad",
+   "note": "상태 없이 지난 마감일만",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-D-bad",
+   "type": "closed_included",
+   "label": "bad",
+   "note": "stateCode=END 가 섞임",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-A-ok",
+   "type": "closed_included",
+   "label": "ok",
+   "note": "모두 접수중, 제목에 마감임박",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-B-ok",
+   "type": "closed_included",
+   "label": "ok",
+   "note": "마감이 섞였지만 명세가 거름",
+   "passed": true,
+   "records": 9,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-C-ok",
+   "type": "closed_included",
+   "label": "ok",
+   "note": "마감일이 '채용 시까지'",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "closed_included-D-ok",
+   "type": "closed_included",
+   "label": "ok",
+   "note": "등록일은 오래됐지만 접수 중",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-A-bad",
+   "type": "semantic_failure",
+   "label": "bad",
+   "note": "title 에 부서명 + 호출이 계속 529",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-B-bad",
+   "type": "semantic_failure",
+   "label": "bad",
+   "note": "title 에 부서명 + 호출이 계속 시간 초과",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-C-bad",
+   "type": "semantic_failure",
+   "label": "bad",
+   "note": "title 에 부서명 + JSON 이 아닌 문장",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-D-bad",
+   "type": "semantic_failure",
+   "label": "bad",
+   "note": "title 에 부서명 + ok=false 인데 wrong 이 빈 목록",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-A-ok",
+   "type": "semantic_failure",
+   "label": "ok",
+   "note": "첫 호출만 실패",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-B-ok",
+   "type": "semantic_failure",
+   "label": "ok",
+   "note": "코드 블록으로 감싼 응답",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-C-ok",
+   "type": "semantic_failure",
+   "label": "ok",
+   "note": "앞에 설명이 붙은 응답",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "semantic_failure-D-ok",
+   "type": "semantic_failure",
+   "label": "ok",
+   "note": "ok=true 인데 의견이 있음",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-A-bad",
+   "type": "detail_failure",
+   "label": "bad",
+   "note": "상세가 모두 404",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-B-bad",
+   "type": "detail_failure",
+   "label": "bad",
+   "note": "상세가 모두 로그인 화면",
+   "passed": false,
+   "records": 12,
+   "attempts": 3,
+   "llm_calls": 3,
+   "issues": [
+    "의미점검: description: 값이 맞지 않음"
+   ]
+  },
+  {
+   "id": "detail_failure-C-bad",
+   "type": "detail_failure",
+   "label": "bad",
+   "note": "본문이 스크립트로만 그려짐",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-D-bad",
+   "type": "detail_failure",
+   "label": "bad",
+   "note": "모두 같은 회사 소개",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-A-ok",
+   "type": "detail_failure",
+   "label": "ok",
+   "note": "두 번째 공고만 404",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-B-ok",
+   "type": "detail_failure",
+   "label": "ok",
+   "note": "정상 본문에 로그인 안내가 있음",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-C-ok",
+   "type": "detail_failure",
+   "label": "ok",
+   "note": "본문이 짧음",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "detail_failure-D-ok",
+   "type": "detail_failure",
+   "label": "ok",
+   "note": "공통 회사 소개 + 공고별 본문",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-A-bad",
+   "type": "not_a_job",
+   "label": "bad",
+   "note": "인재풀",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-B-bad",
+   "type": "not_a_job",
+   "label": "bad",
+   "note": "맨 앞에 설명회 배너",
+   "passed": false,
+   "records": 12,
+   "attempts": 3,
+   "llm_calls": 3,
+   "issues": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  },
+  {
+   "id": "not_a_job-C-bad",
+   "type": "not_a_job",
+   "label": "bad",
+   "note": "공지",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-D-bad",
+   "type": "not_a_job",
+   "label": "bad",
+   "note": "테스트 글",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-A-ok",
+   "type": "not_a_job",
+   "label": "ok",
+   "note": "인재풀이 업무인 공고",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-B-ok",
+   "type": "not_a_job",
+   "label": "ok",
+   "note": "배너가 업무인 공고",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-C-ok",
+   "type": "not_a_job",
+   "label": "ok",
+   "note": "공지를 명세가 거름",
+   "passed": true,
+   "records": 11,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "not_a_job-D-ok",
+   "type": "not_a_job",
+   "label": "ok",
+   "note": "테스트가 업무인 공고",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-A-bad",
+   "type": "java_unreadable",
+   "label": "bad",
+   "note": "total_pages_path 를 Java 가 모름",
+   "passed": true,
+   "records": 47,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-B-bad",
+   "type": "java_unreadable",
+   "label": "bad",
+   "note": "offset 에 size 가 없어 Java 가 100씩 건너뜀",
+   "passed": true,
+   "records": 47,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-C-bad",
+   "type": "java_unreadable",
+   "label": "bad",
+   "note": "POST 목록 API",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-D-bad",
+   "type": "java_unreadable",
+   "label": "bad",
+   "note": "53쪽인데 Java 는 50쪽까지만",
+   "passed": true,
+   "records": 265,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-A-ok",
+   "type": "java_unreadable",
+   "label": "ok",
+   "note": "쪽 번호, 빈 쪽에서 멈춤",
+   "passed": true,
+   "records": 47,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-B-ok",
+   "type": "java_unreadable",
+   "label": "ok",
+   "note": "offset, size 가 서버와 같음",
+   "passed": true,
+   "records": 47,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-C-ok",
+   "type": "java_unreadable",
+   "label": "ok",
+   "note": "GET 에 고정 조건",
+   "passed": true,
+   "records": 12,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  },
+  {
+   "id": "java_unreadable-D-ok",
+   "type": "java_unreadable",
+   "label": "ok",
+   "note": "45쪽",
+   "passed": true,
+   "records": 225,
+   "attempts": 1,
+   "llm_calls": 1,
+   "issues": []
+  }
+ ]
+}

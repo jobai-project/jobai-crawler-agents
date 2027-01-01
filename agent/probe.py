@@ -49,7 +49,7 @@ BROWSER_HEADERS = {
 def _get(client, url, timeout=20.0, **kw):
     """주입된 client(.request) 우선, 없으면 httpx 로 GET. (status, ctype, text) 반환."""
     if client is not None:
-        r = client.request("GET", url, **kw)
+        r = client.request("GET", url, timeout=timeout, **kw)
     else:
         import httpx
         with httpx.Client(headers=BROWSER_HEADERS, follow_redirects=True) as c:
@@ -329,7 +329,8 @@ def probe_site(company: str, entry_url: str, client=None) -> dict:
             # (분석 때 1회만. 미설치/실패 시 None → Mode B 로.)
             try:
                 from agent.browser_probe import discover_api
-                hit = discover_api(entry_url)
+                finder = getattr(client, "discover_api", None)   # 녹화·재생 클라이언트면 거기로
+                hit = finder(entry_url, discover_api) if finder else discover_api(entry_url)
             except Exception:
                 hit = None
             if hit:

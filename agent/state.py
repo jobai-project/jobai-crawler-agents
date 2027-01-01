@@ -3,7 +3,7 @@
 '무엇이 채워졌나'로 다음 노드가 정해진다 (ReAct의 자유 판단과 대비).
 """
 from __future__ import annotations
-from typing import TypedDict, Optional, Literal
+from typing import Any, TypedDict, Optional, Literal
 
 
 class AgentState(TypedDict, total=False):
@@ -11,6 +11,8 @@ class AgentState(TypedDict, total=False):
     company: str                  # 소문자 ASCII 식별자
     company_name_ko: str
     entry_url: str
+
+    _client: Any                  # 주입된 HTTP 클라이언트 (녹화·재생용). 선언이 없으면 LangGraph 가 버린다.
 
     # --- probe 노드가 채움 (결정적 탐침) ---
     probe: dict                   # {status, content_type, body_sample, signatures, endpoints, api_url, api_sample...}

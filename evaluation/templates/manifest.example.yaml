@@ -1,0 +1,12 @@
+# 형식 예시. 회사는 아직 고르지 않았다. 실제 파일은 evaluation/data/ 아래에 둔다(커밋되지 않음).
+set: improve            # improve | final
+companies:
+- company: example      # 소문자 식별자. 저장 폴더와 정답 파일 이름이 된다.
+  type: get_json        # ats | get_json | embedded_json (선정자가 사이트를 보고 적는다)
+  entry_url: https://careers.example.com/jobs
+  terms:                # 사람이 읽고 적는다. decision 이 allowed 가 아니면 녹화가 시작되지 않는다.
+    url: https://careers.example.com/terms
+    checked_on: null    # YYYY-MM-DD
+    checked_by: null
+    decision: pending   # allowed | denied | unclear
+  extra_requests: []    # Java 비교가 요구한 주소. --prefetch-only 로 녹화한다.
