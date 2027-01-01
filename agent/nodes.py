@@ -5,7 +5,10 @@ LangGraph로 옮길 때 각 함수가 그대로 노드가 된다 (graph.add_node
 classify/verify/finalize 의 '결정 로직'은 진짜 — 그래서 흐름을 키 없이 검증 가능.
 """
 from __future__ import annotations
-from collector.engine import collect, check
+import re
+from datetime import date, datetime, timedelta, timezone
+from collector.engine import collect, check, spread
+from agent import java_contract
 from agent.probe import probe_site
 from agent.runlog import llm_call
 
@@ -17,6 +20,8 @@ def _load_env():
         load_dotenv(find_dotenv(usecwd=True))
     except Exception:
         pass
+
+KST = timezone(timedelta(hours=9))
 
 # 알려진 ATS 시그니처 (probe 결과의 body_sample/endpoints 에서 탐지)
 ATS_SIGNATURES = {
@@ -241,35 +246,68 @@ def map_spec(state: dict) -> dict:
     return out
 
 
-def _check_pagination_completeness(spec, records, state):
-    """pagination=none 인데 응답에 totalCount 류가 수집 건수보다 크면 issue 반환."""
-    pg = (spec.get("pagination") or {}).get("type", "none")
-    if pg != "none":
-        return []
-    # probe 의 원본 응답에서 total 정보 확인
-    probe = state.get("probe") or {}
-    sample = probe.get("api_sample")
-    if not isinstance(sample, dict):
-        return []
-    from agent.probe import _TOTAL_KEYS
-    for k, v in sample.items():
-        if k.lower().replace("_", "").replace("-", "") in _TOTAL_KEYS and isinstance(v, (int, float)):
-            total = int(v)
-            if total > len(records):
-                return [f"pagination=none 이지만 응답에 {k}={total}, 수집={len(records)}건 → 페이지네이션 필요 가능성"]
+def _check_completeness(stats):
+    """받은 응답이 스스로 "더 있다"고 말하면 issue 반환. 명세가 거르기 전 건수와 비교한다."""
+    from agent.probe import list_total, has_next_page
+    if not stats.get("batches"):
+        return []                       # HTML 목록, select 로 고른 박힌 JSON 은 판단할 근거가 없음
+    got, total = sum(stats["batches"]), list_total(stats["first"], stats["path"])
+    if total is not None and total > got:
+        return [f"응답의 총건수 {total}, 받은 공고 {got}건 → 페이지네이션 필요 가능성"]
+    if has_next_page(stats["last"], stats["path"]):
+        return [f"마지막 응답에 다음 쪽이 있다고 적혀 있음, 받은 공고 {got}건 → 페이지네이션 필요 가능성"]
     return []
 
 
+DETAIL_CHECKED = 3     # 검증 때 앞·가운데·끝에서 열어 보는 상세 수. 의미 점검에 보이는 레코드와 같다 (실제 수집은 스프링이 전체 처리)
+
+
+def _check_details(spec, records):
+    """확인한 상세가 하나도 쓸 만하지 않으면 issue 반환. 일부만 실패한 것은 그 공고의 문제로 보고 통과시킨다."""
+    if not (spec.get("detail") or {}).get("enabled"):
+        return []
+    checked = spread(records, DETAIL_CHECKED)
+    bodies = [b for r in checked if (b := " ".join(str(r.get("description") or "").split()))]
+    if not bodies:
+        why = next((r["detail_error"] for r in checked if r.get("detail_error")), "본문이 비어 있음")
+        return [f"상세 {len(checked)}건을 모두 읽지 못함: {why}"]
+    if len(bodies) > 1 and len(set(bodies)) == 1:
+        return [f"상세 {len(bodies)}건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: {bodies[0][:60]}"]
+    return []
+
+
+def _date_of(value):
+    """마감일 값에서 날짜만. 2026-01-31, 2026.1.31 18:00, 2026/01/31, 20260131, 밀리초 시각을 읽고 나머지는 None."""
+    s = str(value or "").strip()
+    try:
+        if re.fullmatch(r"\d{13}", s):
+            return datetime.fromtimestamp(int(s) / 1000, KST).date()
+        m = re.match(r"(\d{4})([-./])(\d{1,2})\2(\d{1,2})(?!\d)", s) or re.fullmatch(r"(\d{4})()(\d{2})(\d{2})", s)
+        return date(int(m[1]), int(m[3]), int(m[4])) if m else None
+    except (ValueError, OverflowError, OSError):
+        return None
+
+
+def _check_deadlines(records, today=None):
+    """거른 뒤에도 마감일이 지난 공고가 남아 있으면 issue 반환. 읽을 수 없는 마감일은 판단하지 않는다."""
+    today = today or datetime.now(KST).date()
+    past = [r for r in records if (d := _date_of(r.get("deadline"))) and d < today]
+    if not past:
+        return []
+    return [f"마감일이 지난 공고 {len(past)}/{len(records)}건 (예: {past[0].get('title')} {past[0].get('deadline')}) "
+            "→ 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"]
+
+
 def verify(state: dict) -> dict:
-    """엔진으로 실제 수집 → 1층(형식) 점검 → 2층(LLM 의미) 점검.
+    """엔진으로 실제 수집 → 1층(형식) 점검 → 1.5층(규칙) 점검 → 2층(LLM 의미) 점검.
     2층은 명백한 오매핑만 잡고 애매하면 통과(무한 재시도 방지).
     테스트: client 주입(네트워크 없이) + _mock_verify(2층 LLM 대체)."""
     spec = state.get("spec") or {}
     client = _client_for(state, "collect")
-    # 검증 시 상세 페이지는 최대 2건만 (실 수집은 스프링이 전체 처리)
-    verify_spec = {**spec, "_detail_max": 2} if (spec.get("detail") or {}).get("enabled") else spec
+    verify_spec = {**spec, "_detail_spread": DETAIL_CHECKED} if (spec.get("detail") or {}).get("enabled") else spec
+    stats = {}
     try:
-        records = collect(verify_spec, client=client)
+        records = collect(verify_spec, client=client, stats=stats)
     except Exception as e:
         # 수집 예외(네트워크 4xx/5xx 등)는 '매핑 오류'가 아니라 'URL 호출 자체가 막힘'.
         # 재시도해도 무의미 → fetch_blocked 표시로 즉시 핸드오프(LLM 재시도 낭비 방지).
@@ -280,42 +318,54 @@ def verify(state: dict) -> dict:
         return {"verified": False, "issues": issues,
                 "record_count": len(records), "records_sample": records[:2]}
 
-    # 2층: LLM 의미 점검 (ATS 템플릿 경로는 검증된 매핑이라 생략 — 비용 절약)
-    sem = _verify_semantic(state, records[0])
-    if sem and not sem.get("ok", True) and sem.get("wrong"):
-        return {"verified": False, "issues": [f"의미점검: {w}" for w in sem["wrong"]],
+    # 1.5층: 규칙 점검 (비용 0). 유료 의미 점검보다 먼저 한다.
+    incomplete = _check_completeness(stats)
+    issues = incomplete + _check_details(spec, records) \
+        + java_contract.problems(spec, stats.get("batches", ())) + _check_deadlines(records)
+    if issues:
+        return {"verified": False, "issues": issues, "pagination_incomplete": bool(incomplete),
                 "record_count": len(records), "records_sample": records[:2]}
 
-    # 3층: 페이지네이션 완전성 검사 (safety net)
-    pg_issues = _check_pagination_completeness(spec, records, state)
-    if pg_issues:
-        return {"verified": False, "issues": pg_issues,
-                "record_count": len(records), "records_sample": records[:2],
-                "pagination_incomplete": True}
+    # 2층: LLM 의미 점검 (ATS 템플릿 경로는 검증된 매핑이라 생략 — 비용 절약)
+    sem = _verify_semantic(state, records)
+    if sem and sem.get("unavailable"):
+        # 점검하지 못한 명세는 통과시키지 않는다. 명세를 다시 만들어도 나아지지 않으므로 바로 사람에게.
+        return {"verified": False, "issues": [f"의미점검 불가: {sem['unavailable']}"], "semantic_unavailable": True,
+                "record_count": len(records), "records_sample": records[:2]}
+    if sem and not sem["ok"]:
+        return {"verified": False, "issues": [f"의미점검: {w['field']} 값 '{w['value']}' - {w['reason']}" for w in sem["wrong"]],
+                "record_count": len(records), "records_sample": records[:2]}
 
     return {"verified": True, "issues": [],
             "record_count": len(records), "records_sample": records[:2]}
 
 
-def _verify_semantic(state, sample):
-    """수집 샘플 1건을 LLM 에 보여 의미 점검. ATS 경로/미설정 시 None(생략)."""
+def _verify_semantic(state, records):
+    """앞·가운데·끝 3건과 제목 목록을 LLM 에 보여 의미 점검. ATS 경로는 None(생략).
+    근거로 든 값이 실제로 보여 준 값일 때만 틀렸다고 본다. 근거 없는 지적은 ungrounded 에 남긴다.
+    호출이 실패하거나 답이 정해진 형식이 아니면 한 번 더 묻고, 또 안 되면 {"unavailable": 이유}."""
     if state.get("ats"):                # ATS 템플릿은 매핑이 이미 검증됨 → 2층 생략
         return None
     if "_mock_verify" in state:         # 테스트 주입
         return state["_mock_verify"]
     from agent import mapper
-    msgs = mapper.build_verify_messages(sample)
-    try:
-        _load_env()
-        from langchain_anthropic import ChatAnthropic
-        from agent.cost import usage_from_response, cost_of
-        llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0, max_tokens=512)
-        with llm_call("verify", "claude-haiku-4-5") as rec:
-            resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM_VERIFY}] + msgs)
-            rec(resp)
-        return mapper.parse_response(resp.content)
-    except Exception:
-        return None                     # 키/패키지 없으면 2층 생략 (1층만으로 진행)
+    msgs = mapper.build_verify_messages(records)
+    why = None
+    for _ in range(2):
+        try:
+            _load_env()
+            from langchain_anthropic import ChatAnthropic
+            llm = ChatAnthropic(model="claude-haiku-4-5", temperature=0, max_tokens=512)
+            with llm_call("verify", "claude-haiku-4-5") as rec:
+                resp = llm.invoke([{"role": "system", "content": mapper.SYSTEM_VERIFY}] + msgs)
+                rec(resp)
+            out = mapper.read_verdict(resp.content, records)
+            if out:
+                return out
+            why = "정해진 형식이 아닌 답"
+        except Exception as e:
+            why = f"{type(e).__name__}: {e}"
+    return {"unavailable": why}
 
 
 def discover_detail(state: dict) -> dict:
@@ -396,6 +446,8 @@ def route_after_verify(state: dict) -> str:
         return "finalize"
     if state.get("fetch_blocked"):
         return "to_human"        # URL 호출 자체가 막힘(4xx/5xx) → 매핑 재시도 무의미
+    if state.get("semantic_unavailable"):
+        return "to_human"        # 의미 점검 LLM 을 쓸 수 없음 → 매핑을 고쳐도 그대로
     if state.get("attempts", 0) >= state.get("max_attempts", 3):
         return "to_human"        # 재시도 상한 → 비용 폭주 방지
     return "map_spec"            # 고쳐서 재시도

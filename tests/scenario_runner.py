@@ -74,13 +74,13 @@ nd = lambda props: '<html><script id="__NEXT_DATA__" type="application/json">' +
 queries = lambda key, data: {"dehydratedState": {"queries": [{"queryKey": key, "state": {"data": data}}]}}
 
 
-def api(payload, detail=lambda r: H("<body>본문</body>")):
+def api(payload, detail=lambda r: H(f"<body>본문 {r.url.path}</body>")):
     return lambda r: J(payload) if "/api/" in r.url.path else detail(r)
 
 
 def paged(r):
     if "/api/" not in r.url.path:
-        return H("<body>본문</body>")
+        return H(f"<body>본문 {r.url.path}</body>")
     p = int(r.url.params.get("page", 1))
     return J({"totalPages": 3, "list": jobs(p * 10 - 9, p * 10 + 1) if p <= 3 else []})
 
@@ -104,8 +104,9 @@ def lever(r):
     return H("no", 404)
 
 
-nxt = lambda r: H(nd({"list": jobs(1, 4)})) if r.url.path in ("/careers", "/jobs/1", "/jobs/2") else H("no", 404)
-spa = lambda r: H("<div id=root></div>") if r.url.path == "/careers" else (J({"list": jobs(1, 4)}) if r.url.path == "/hidden" else H("no", 404))
+detail = lambda r: H(f"<body>본문 {r.url.path}</body>") if r.url.path in ("/jobs/1", "/jobs/2") else H("no", 404)
+nxt = lambda r: H(nd({"list": jobs(1, 4)})) if r.url.path == "/careers" else detail(r)
+spa = lambda r: H("<div id=root></div>") if r.url.path == "/careers" else (J({"list": jobs(1, 4)}) if r.url.path == "/hidden" else detail(r))
 U = "https://x.test/api/jobs"
 C = "https://x.test/careers"
 S = {
@@ -114,7 +115,7 @@ S = {
     "json_top_total_retry_to_human": (U, api({"totalCount": 300, "list": jobs(1, 31)}), [MAP()], [OK], None),
     "json_paged": (U + "?page=1&size=10", paged, [MAP()], [OK], None),
     "semantic_retry_then_ok": (U, api({"list": jobs(1, 4)}), [MAP(location="end"), MAP(location="loc")],
-                               ['{"ok": false, "wrong": ["location: 날짜"]}', OK], None),
+                               ['{"ok": false, "wrong": [{"field": "location", "value": "2027-01-31", "reason": "날짜"}]}', OK], None),
     "missing_title": (U, api({"list": jobs(1, 4)}), [MAP(title="nope")], [OK], None),
     "zero_records": (U, api({"list": jobs(1, 4)}), [MAP("wrong")], [OK], None),
     "llm_parse_fail": (U, api({"list": jobs(1, 4)}), ["not json"], [OK], None),

@@ -17,6 +17,11 @@ DEFAULT_REQUIRED = ("job_id", "title", "updated_at")
 
 
 # ---------- 공통 ----------
+def spread(items, n):
+    """앞뒤를 포함해 고르게 n 개."""
+    return items if len(items) <= n else [items[i * (len(items) - 1) // (n - 1)] for i in range(n)]
+
+
 def _apply_url(out, spec):
     tpl = (spec.get("apply_url") or {}).get("template")
     if tpl:
@@ -126,7 +131,15 @@ def map_record_json(raw, spec):
     return _apply_null_values(_apply_url(out, spec), spec)
 
 
-def collect_json(spec, client):
+def _note(stats, doc, path, n):
+    """명세 점검용 기록: 응답 원본(처음·마지막), 배열 경로, 쪽마다 거르기 전에 받은 건수."""
+    if stats is not None:
+        stats.setdefault("first", doc)
+        stats.update(last=doc, path=path)
+        stats.setdefault("batches", []).append(n)
+
+
+def collect_json(spec, client, stats=None):
     ls = spec["list"]
     pg = spec.get("pagination", {"type": "none"})
     ptype = pg.get("type", "none")
@@ -136,7 +149,7 @@ def collect_json(spec, client):
     method = ls.get("method", "POST" if body is not None else "GET")
     page = pg.get("start", 1)
     offset = pg.get("start", 0)
-    seen, raw = 0, []
+    seen, raw, prev = 0, [], None
     while True:
         # 페이지네이션 값을 params 또는 body 에 반영 (body 우선 — POST API 는 보통 body 로 페이징)
         target = body if body is not None else params
@@ -147,7 +160,9 @@ def collect_json(spec, client):
         r = client.request(method, ls["url"], params=params,
                            json=body, headers=ls.get("headers", {}), timeout=20.0)
         r.raise_for_status()
-        batch = resolve(r.json(), ls["response_path"]) or []
+        doc = r.json()
+        batch = resolve(doc, ls["response_path"]) or []
+        _note(stats, doc, ls["response_path"], len(batch))
         if rec_path:
             batch = [resolve(item, rec_path) for item in batch]
             batch = [b for b in batch if b is not None]
@@ -155,10 +170,13 @@ def collect_json(spec, client):
         seen += 1
         if ptype == "none" or seen >= MAX_PAGES:
             break
+        if batch and batch == prev:         # 끝을 넘어도 마지막 쪽을 되풀이하는 사이트 → 계속 요청하지 않는다 (중복은 check 가 잡음)
+            break
+        prev = batch
         if ptype == "page_number":
             if not batch:                   # 빈 배치 → 더 이상 데이터 없음
                 break
-            total = resolve(r.json(), pg.get("total_pages_path"))
+            total = resolve(doc, pg.get("total_pages_path"))
             # total 이 문자열 숫자("63")로 올 수 있으므로 int 변환 시도
             if total is not None and not isinstance(total, int):
                 try:
@@ -235,7 +253,7 @@ def _extract_embedded(html, script_id):
     return json.loads(m.group(1))
 
 
-def collect_embedded_json(spec, client):
+def collect_embedded_json(spec, client, stats=None):
     """SSG 페이지에 박힌 JSON(__NEXT_DATA__ 등)에서 공고 배열을 꺼내 매핑.
     list.script_id (기본 __NEXT_DATA__) 로 스크립트 지정, response_path 로 배열 위치."""
     ls = spec["list"]
@@ -259,6 +277,7 @@ def collect_embedded_json(spec, client):
         batch = picked or []
     else:
         batch = resolve(data, ls["response_path"]) or []
+        _note(stats, data, ls["response_path"], len(batch))
     return [map_record_json(x, spec) for x in batch]
 
 
@@ -358,7 +377,8 @@ def fetch_detail(record, spec, client):
 
 
 # ---------- 진입점 ----------
-def collect(spec, client=None):
+def collect(spec, client=None, stats=None):
+    """stats 에 빈 dict 를 주면 명세 점검에 쓸 응답 원본과 쪽별 건수를 채운다."""
     st = spec.get("source_type")
     own = client is None
     if own:
@@ -367,17 +387,17 @@ def collect(spec, client=None):
                               follow_redirects=True)   # 그리팅 커스텀 도메인(301) 등 대응
     try:
         if st == "json":
-            records = collect_json(spec, client)
+            records = collect_json(spec, client, stats)
         elif st == "html":
             records = collect_html(spec, client)
         elif st == "embedded_json":
-            records = collect_embedded_json(spec, client)
+            records = collect_embedded_json(spec, client, stats)
         else:
             raise NotImplementedError(f"source_type={st} 미지원")
         records = _apply_filter(records, spec)
         if (spec.get("detail") or {}).get("enabled"):
-            max_d = spec.get("_detail_max")   # verify 시 2건만 테스트, 실 수집 시 None(전체)
-            targets = records[:max_d] if max_d else records
+            n = spec.get("_detail_spread")     # verify 시 앞·가운데·끝만, 실 수집 시 None(전체)
+            targets = spread(records, n) if n else records
             for rec in targets:
                 try:
                     fetch_detail(rec, spec, client)

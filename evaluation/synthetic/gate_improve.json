@@ -1,0 +1,388 @@
+{
+ "수정 전": {
+  "ref": "17b605d",
+  "bad_passed": [
+   "nested_total-A-bad",
+   "nested_total-B-bad",
+   "nested_total-C-bad",
+   "nested_total-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "semantic_failure-A-bad",
+   "semantic_failure-B-bad",
+   "semantic_failure-C-bad",
+   "semantic_failure-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad"
+  ],
+  "ok_blocked": [
+   "nested_total-C-ok"
+  ],
+  "issues": {
+   "nested_total-C-ok": [
+    "pagination=none 이지만 응답에 total=30, 수집=12건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "detail_failure-B-bad": [
+    "의미점검: description: 값이 맞지 않음"
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  }
+ },
+ "4": {
+  "ref": "b443a16",
+  "bad_passed": [
+   "nested_total-A-bad",
+   "nested_total-B-bad",
+   "nested_total-C-bad",
+   "nested_total-D-bad",
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad"
+  ],
+  "ok_blocked": [
+   "nested_total-C-ok"
+  ],
+  "issues": {
+   "nested_total-C-ok": [
+    "pagination=none 이지만 응답에 total=30, 수집=12건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "semantic_failure-A-bad": [
+    "의미점검 불가: RuntimeError: 529 overloaded"
+   ],
+   "semantic_failure-B-bad": [
+    "의미점검 불가: RuntimeError: timeout"
+   ],
+   "semantic_failure-C-bad": [
+    "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   "semantic_failure-D-bad": [
+    "의미점검: title 이 부서명"
+   ],
+   "detail_failure-B-bad": [
+    "의미점검: description: 값이 맞지 않음"
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  }
+ },
+ "4~5": {
+  "ref": "088a7e4",
+  "bad_passed": [
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "detail_failure-A-bad",
+   "detail_failure-C-bad",
+   "detail_failure-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad"
+  ],
+  "ok_blocked": [],
+  "issues": {
+   "nested_total-A-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-B-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-C-bad": [
+    "마지막 응답에 다음 쪽이 있다고 적혀 있음, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-D-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "semantic_failure-A-bad": [
+    "의미점검 불가: RuntimeError: 529 overloaded"
+   ],
+   "semantic_failure-B-bad": [
+    "의미점검 불가: RuntimeError: timeout"
+   ],
+   "semantic_failure-C-bad": [
+    "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   "semantic_failure-D-bad": [
+    "의미점검: title 이 부서명"
+   ],
+   "detail_failure-B-bad": [
+    "의미점검: description: 값이 맞지 않음"
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  }
+ },
+ "4~6": {
+  "ref": "110bc44",
+  "bad_passed": [
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad",
+   "java_unreadable-A-bad",
+   "java_unreadable-B-bad",
+   "java_unreadable-C-bad",
+   "java_unreadable-D-bad"
+  ],
+  "ok_blocked": [],
+  "issues": {
+   "nested_total-A-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-B-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-C-bad": [
+    "마지막 응답에 다음 쪽이 있다고 적혀 있음, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-D-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "semantic_failure-A-bad": [
+    "의미점검 불가: RuntimeError: 529 overloaded"
+   ],
+   "semantic_failure-B-bad": [
+    "의미점검 불가: RuntimeError: timeout"
+   ],
+   "semantic_failure-C-bad": [
+    "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   "semantic_failure-D-bad": [
+    "의미점검: title 이 부서명"
+   ],
+   "detail_failure-A-bad": [
+    "상세 2건을 모두 읽지 못함: Client error '404 Not Found' for url 'https://detail-failure-a-bad.test/d/30100'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+   ],
+   "detail_failure-B-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 로그인이 필요합니다."
+   ],
+   "detail_failure-C-bad": [
+    "상세 2건을 모두 읽지 못함: 본문이 비어 있음"
+   ],
+   "detail_failure-D-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 우리는 고객의 일상을 바꾸는 기술 회사입니다. 함께 성장할 동료를 기다립니다."
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ]
+  }
+ },
+ "4~7": {
+  "ref": "0dd4a6f",
+  "bad_passed": [
+   "field_swap-B-bad",
+   "field_swap-C-bad",
+   "field_swap-D-bad",
+   "closed_included-A-bad",
+   "closed_included-B-bad",
+   "closed_included-C-bad",
+   "closed_included-D-bad",
+   "not_a_job-A-bad",
+   "not_a_job-C-bad",
+   "not_a_job-D-bad"
+  ],
+  "ok_blocked": [],
+  "issues": {
+   "nested_total-A-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-B-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-C-bad": [
+    "마지막 응답에 다음 쪽이 있다고 적혀 있음, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-D-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "semantic_failure-A-bad": [
+    "의미점검 불가: RuntimeError: 529 overloaded"
+   ],
+   "semantic_failure-B-bad": [
+    "의미점검 불가: RuntimeError: timeout"
+   ],
+   "semantic_failure-C-bad": [
+    "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   "semantic_failure-D-bad": [
+    "의미점검: title 이 부서명"
+   ],
+   "detail_failure-A-bad": [
+    "상세 2건을 모두 읽지 못함: Client error '404 Not Found' for url 'https://detail-failure-a-bad.test/d/30100'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+   ],
+   "detail_failure-B-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 로그인이 필요합니다."
+   ],
+   "detail_failure-C-bad": [
+    "상세 2건을 모두 읽지 못함: 본문이 비어 있음"
+   ],
+   "detail_failure-D-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 우리는 고객의 일상을 바꾸는 기술 회사입니다. 함께 성장할 동료를 기다립니다."
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "java_unreadable-A-bad": [
+    "Java 가 모르는 키 pagination.total_pages_path"
+   ],
+   "java_unreadable-B-bad": [
+    "offset 이동 폭 100 과 실제 쪽 크기 20 이 달라 Java 가 공고를 건너뛰거나 겹쳐 받음 → pagination.size 필요"
+   ],
+   "java_unreadable-C-bad": [
+    "Java 가 모르는 키 list.body",
+    "Java 는 목록을 GET 으로만 요청함 (명세는 POST)"
+   ],
+   "java_unreadable-D-bad": [
+    "목록이 53쪽인데 Java 는 50쪽에서 멈춤 → pagination.max_pages 필요"
+   ]
+  }
+ },
+ "4~8": {
+  "ref": "10cb9de",
+  "bad_passed": [
+   "field_swap-D-bad",
+   "closed_included-B-bad"
+  ],
+  "ok_blocked": [],
+  "issues": {
+   "nested_total-A-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-B-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-C-bad": [
+    "마지막 응답에 다음 쪽이 있다고 적혀 있음, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "nested_total-D-bad": [
+    "응답의 총건수 47, 받은 공고 20건 → 페이지네이션 필요 가능성"
+   ],
+   "field_swap-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "field_swap-B-bad": [
+    "의미점검: location: 값이 맞지 않음"
+   ],
+   "field_swap-C-bad": [
+    "마감일이 지난 공고 12/12건 (예: 백엔드 엔지니어 2026-11-02) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+   ],
+   "closed_included-A-bad": [
+    "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-03-31) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+   ],
+   "closed_included-C-bad": [
+    "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2024-06-30) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+   ],
+   "closed_included-D-bad": [
+    "마감일이 지난 공고 3/12건 (예: 데이터 엔지니어 2025-01-10) → 마감 공고를 거르지 않았거나 deadline 이 마감일이 아님"
+   ],
+   "semantic_failure-A-bad": [
+    "의미점검 불가: RuntimeError: 529 overloaded"
+   ],
+   "semantic_failure-B-bad": [
+    "의미점검 불가: RuntimeError: timeout"
+   ],
+   "semantic_failure-C-bad": [
+    "의미점검 불가: JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+   ],
+   "semantic_failure-D-bad": [
+    "의미점검: title 이 부서명"
+   ],
+   "detail_failure-A-bad": [
+    "상세 2건을 모두 읽지 못함: Client error '404 Not Found' for url 'https://detail-failure-a-bad.test/d/30100'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/404"
+   ],
+   "detail_failure-B-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 로그인이 필요합니다."
+   ],
+   "detail_failure-C-bad": [
+    "상세 2건을 모두 읽지 못함: 본문이 비어 있음"
+   ],
+   "detail_failure-D-bad": [
+    "상세 2건의 본문이 모두 같음 → 공고 본문이 아닐 가능성: 우리는 고객의 일상을 바꾸는 기술 회사입니다. 함께 성장할 동료를 기다립니다."
+   ],
+   "not_a_job-A-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "not_a_job-B-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "not_a_job-C-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "not_a_job-D-bad": [
+    "의미점검: title: 값이 맞지 않음"
+   ],
+   "java_unreadable-A-bad": [
+    "Java 가 모르는 키 pagination.total_pages_path"
+   ],
+   "java_unreadable-B-bad": [
+    "offset 이동 폭 100 과 실제 쪽 크기 20 이 달라 Java 가 공고를 건너뛰거나 겹쳐 받음 → pagination.size 필요"
+   ],
+   "java_unreadable-C-bad": [
+    "Java 가 모르는 키 list.body",
+    "Java 는 목록을 GET 으로만 요청함 (명세는 POST)"
+   ],
+   "java_unreadable-D-bad": [
+    "목록이 53쪽인데 Java 는 50쪽에서 멈춤 → pagination.max_pages 필요"
+   ]
+  }
+ }
+}

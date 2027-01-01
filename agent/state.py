@@ -35,6 +35,7 @@ class AgentState(TypedDict, total=False):
     record_count: int
     issues: list                  # check() 결과 (빈 리스트면 통과)
     verified: bool
+    semantic_unavailable: bool    # 의미 점검 LLM 을 쓸 수 없어 사람에게 넘김
 
     # --- 루프 제어 ---
     attempts: int                 # map→verify 반복 횟수

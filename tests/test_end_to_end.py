@@ -17,7 +17,7 @@ def site(r):
         return httpx.Response(200, text="User-agent: *\nDisallow: /admin")
     if p == "/api/jobs":
         return httpx.Response(200, json={"list": JOBS})
-    return httpx.Response(200, headers={"content-type": "text/html"}, content="<body>주요 업무</body>".encode()) if p.startswith("/jobs/") else httpx.Response(404)
+    return httpx.Response(200, headers={"content-type": "text/html"}, content=f"<body>주요 업무 {p}</body>".encode()) if p.startswith("/jobs/") else httpx.Response(404)
 
 
 class LLM:
@@ -57,7 +57,7 @@ class EndToEnd(unittest.TestCase):
                 self.assertEqual(go("replay", "b"), 0)
                 self.assertEqual(sent, [])
                 self.assertEqual(go("replay", "c", "--max-krw", "1"), 3)   # 비용 상한에서 중단
-            self.assertEqual(live, 1 + 2 + 10)                       # robots, 목록 2, 표본 상세 10
+            self.assertEqual(live, 1 + 2 + 10 + 1)                   # robots, 목록 2, 표본 상세 10, 의미 점검에 보일 가운데 상세 1
             load = lambda *p: json.load(open(os.path.join(t, "runs", *p), encoding="utf-8"))
             for rid in "ab":
                 for rep in ("rep1", "rep2", "rep3"):

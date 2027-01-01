@@ -3,6 +3,9 @@
 probe → 고정 명세 → discover_detail → verify, 통과 못 하면 원본처럼 3번까지. 다시 만든 명세도 같은 명세로 본다.
 classify 와 명세 작성(LLM)은 재지 않는다. --ref worktree 면 지금 작업 폴더의 코드를 쓴다."""
 import argparse, collections, io, json, os, socket, subprocess, sys, tarfile, tempfile
+import httpx
+
+REAL_CLIENT = httpx.Client
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 CUR = {}
@@ -15,16 +18,33 @@ def reply(case, calls, prompt):
         raise RuntimeError(r[1:])
     if r != "@review":
         return r
-    m = case["llm"]; ids = m["bad_ids"]
-    hit = bool(m["visible_wrong"]) and (ids == "*" or any(f'"job_id": {json.dumps(i, ensure_ascii=False)},' in prompt for i in ids))
-    return json.dumps({"ok": not hit, "wrong": [f"{f}: 값이 맞지 않음" for f in m["visible_wrong"]] if hit else []}, ensure_ascii=False)
+    wrong = [{"field": f, "value": v, "reason": "값이 맞지 않음"} for f, vs in wrong_values(case).items() for v in vs if json.dumps(v, ensure_ascii=False).strip('"') in prompt]
+    return json.dumps({"ok": not wrong, "wrong": wrong}, ensure_ascii=False)
+
+
+def wrong_values(case):
+    """{필드: 틀린 값들}. 잘못된 값이 어디에도 드러나지 않는 사례는 빈 사전."""
+    m, out = case["llm"], {}
+    if m["visible_wrong"]:
+        from collector.engine import collect
+        from evaluation.synthetic.site import respond
+
+        def h(r):
+            st, ct, b = respond(case["site"], r.method, str(r.url), r.content.decode() or None)
+            return httpx.Response(st, headers={"content-type": ct + "; charset=utf-8"}, content=b.encode())
+        spec = {**case["spec"], "detail": case["spec"].get("detail") or {"enabled": True, "source_type": "html", "url_from": "apply_url", "body_selector": "body"}}
+        with REAL_CLIENT(transport=httpx.MockTransport(h)) as cl:
+            rows = [r for r in collect(spec, client=cl) if m["bad_ids"] == "*" or r["job_id"] in m["bad_ids"]]
+        for f in m["visible_wrong"]:
+            out[f] = list(dict.fromkeys(str(r[f])[:80] if f == "description" else str(r[f]) for r in rows if r.get(f)))
+    return out
 
 
 def load(code):
     """code 폴더의 에이전트를 불러오고 HTTP·브라우저·LLM 을 가짜로 바꾼다."""
     os.environ.update(LANGSMITH_TRACING="false", LANGCHAIN_TRACING_V2="false", ANTHROPIC_API_KEY="test")
     sys.path.insert(0, code)
-    import httpx, langchain_anthropic
+    import langchain_anthropic
     from evaluation.synthetic.site import respond, sample
     import agent.browser_probe as bp
     from agent import nodes

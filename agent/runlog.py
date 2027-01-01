@@ -14,7 +14,7 @@ _current: ContextVar = ContextVar("agent_runlog", default=None)
 
 # 노드 반환값 중 기록할 키 (판정 결과만; 원문 응답은 저장하지 않음)
 _OUT_KEYS = ("crawler", "source_type", "ats", "ats_board", "classify_reason", "needs_input",
-             "verified", "issues", "record_count", "fetch_blocked", "pagination_incomplete",
+             "verified", "issues", "record_count", "fetch_blocked", "pagination_incomplete", "semantic_unavailable",
              "handoff_reason", "status", "attempts")
 
 
@@ -125,8 +125,8 @@ def failure_type(final: dict, log: RunLog) -> str | None:
         return "collect_exception"
     text = " ".join(map(str, vf.get("issues") or []))
     for needle, kind in (("0건 수집", "zero_records"), ("필수필드", "missing_required"),
-                         ("job_id 중복", "duplicate_job_id"), ("의미점검", "semantic_mismatch"),
-                         ("페이지네이션", "pagination_incomplete")):
+                         ("job_id 중복", "duplicate_job_id"), ("의미점검 불가", "semantic_unavailable"), ("의미점검", "semantic_mismatch"),
+                         ("페이지네이션", "pagination_incomplete"), ("상세 ", "detail_failed"), ("Java ", "java_unreadable"), ("마감일이 지난", "expired_included")):
         if needle in text:
             return kind
     return "other"
